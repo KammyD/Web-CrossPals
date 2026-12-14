@@ -1,0 +1,15 @@
+# 依赖与构建产物
+node_modules/
+dist/
+.astro/
+
+# CMS 缓存与备份（.asm 可重新扫描生成，备份文件不入库）
+.asm/
+.asm-backup/
+.workbuddy/
+.workbuddy-ai/
+*.bak.*
+
+# 环境变量
+.env
+.env.*
