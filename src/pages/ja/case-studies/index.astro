@@ -13,6 +13,7 @@ const cases = (await getCollection('case-studies'))
 
 const num = (i: number) => String(i + 1).padStart(2, '0');
 const fmt = (d: string) => new Date(d + 'T00:00:00').toLocaleDateString('ja-JP', { year: 'numeric', month: 'short' });
+if (!cases.length) return Astro.redirect('/#reports');
 ---
 <BaseLayout lang={PAGE_LANG} title="導入事例 | CrossPals" description="CrossPalsが仕入れ・検品・出荷準備を担当した実際の注文——課題、取り組み、そして成果。">
 

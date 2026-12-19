@@ -165,19 +165,7 @@ const categories = ['रसोई और भोजन कक्ष', 'घर औ
 </div>
 
 <!-- ═══ 信任带：服务场景标识 + 数字指标（替代原来的国家旗帜列表） ═══ -->
-<section class="trustbar" aria-label="हम क्या संभालते हैं और हम किनकी सेवा करते हैं">
-  <div class="container">
-    <p class="overline" style="margin-bottom:var(--s4);">Amazon और Shopify विक्रेताओं के लिए सोर्सिंग, निरीक्षण और तैयारी</p>
-    <div class="regionwall reveal">
-      {categories.map(c => <span>{c}</span>)}
-    </div>
-    <ul class="trustmetrics reveal reveal-delay-1">
-      <li><b>47</b><span>सेवा प्राप्त Amazon विक्रेता</span></li>
-      <li><b>$2.3M<em>+</em></b><span>सोर्स किया गया सामान</span></li>
-      <li><b>98<em>%</em></b><span>समय पर वितरण</span></li>
-    </ul>
-  </div>
-</section>
+
 
 <!-- ═══ SERVICES — 每项带独立定价说明 ═══ -->
 <section class="section svc ledger">
@@ -240,7 +228,7 @@ const categories = ['रसोई और भोजन कक्ष', 'घर औ
 
     <div class="hiw__cta reveal reveal-delay-2">
       <a href="/hi/contact" class="btn btn-primary">मुफ्त उद्धरण प्राप्त करें</a>
-      <a href="/hi/case-studies" class="btn btn-ghost">केस स्टडीज़ देखें</a>
+      
     </div>
   </div>
 </section>
@@ -328,82 +316,10 @@ const categories = ['रसोई और भोजन कक्ष', 'घर औ
 </section>
 
 <!-- ═══ TESTIMONIALS — FBA 卖家格式 ═══ -->
-<section class="section testi">
-  <div class="container">
-    <div class="testi__head reveal">
-      <p class="overline">सफलता की कहानियाँ</p>
-      <h2>Amazon विक्रेता<br/><em>वास्तविक ऑर्डर</em></h2>
-    </div>
 
-    <!-- 精选证言：文本左、头像右 -->
-    <blockquote class="pullquote pullquote--feat reveal">
-      <div class="pullquote__body">
-        <span class="pullquote__mark" aria-hidden="true">“</span>
-        <p>{testiFeatured.quote}</p>
-        <footer>
-          <span class="pullquote__name">{testiFeatured.name}</span>
-          <span class="pullquote__region">{testiFeatured.meta}</span>
-          <span class="pullquote__result">{testiFeatured.result}</span>
-        </footer>
-      </div>
-      <img class="pullquote__avatar" src={testiFeatured.avatar} alt={`${testiFeatured.name} — Amazon seller portrait`} loading="lazy" decoding="async" width="160" height="160" />
-    </blockquote>
-
-    <div class="testi__row">
-      {testiSmall.map((t, i) => (
-        <blockquote class:list={['pq-sm reveal', `reveal-delay-${i + 1}`]}>
-          <img class="pq-sm__avatar" src={t.avatar} alt={`${t.name} — Amazon seller portrait`} loading="lazy" decoding="async" width="56" height="56" />
-          <p>“{t.quote}”</p>
-          <footer>
-            <span class="pq-sm__name">{t.name}</span>
-            <span>{t.meta}</span>
-            <span class="text-seal">{t.result}</span>
-          </footer>
-        </blockquote>
-      ))}
-      <div class="testi__stat reveal reveal-delay-1">
-        <p class="overline overline--avo">हमारा ट्रैक रिकॉर्ड</p>
-        <div class="testi__bignum">47<span>+</span></div>
-        <p>Amazon विक्रेताओं को सेवा, $2.3M+ सोर्स्ड सामान, 98% समय पर डिलीवरी</p>
-        <a href="/hi/case-studies" class="btn btn-outline" style="margin-top:var(--s5);border-color:rgba(186,209,133,.4);color:rgba(255,255,255,.85);">केस स्टडी देखें →</a>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- ═══ 定价说明区块（独立、透明） ═══ -->
-<section class="section pricing bg-parchment">
-  <div class="container pricing__wrap">
-    <div class="pricing__intro reveal">
-      <p class="overline">पारदर्शी मूल्य निर्धारण</p>
-      <h2>आप पूरी लागत देखते हैं<br/><em>प्रतिबद्ध होने से पहले</em></h2>
-      <p class="pricing__lead">"कीमत के लिए हमसे संपर्क करें" नहीं। माल ढुलाई में छिपे हुए अतिरिक्त शुल्क नहीं। हमारी शुल्क संरचना स्पष्ट रूप से यहां दी गई है।</p>
-    </div>
 
-    <div class="pricing__right">
-      <ul class="pricetable reveal reveal-delay-1">
-        {pricingFees.map(f => (
-          <li>
-            <span class="pricetable__label">{f.label}</span>
-            <span class="pricetable__value">{f.value}</span>
-            <span class="pricetable__note">{f.note}</span>
-          </li>
-        ))}
-      </ul>
-
-      <div class="price-example reveal reveal-delay-2">
-        <p class="price-example__title">उदाहरण — $1,000 का ऑर्डर</p>
-        <div class="price-example__rows">
-          <div class="price-example__row"><span>आपूर्तिकर्ता मूल्य (माल)</span><span>$1,000</span></div>
-          <div class="price-example__row"><span>एजेंट शुल्क (8%)</span><span>$80</span></div>
-          <div class="price-example__row"><span>Freight</span><span>वास्तविक उद्धरण पर</span></div>
-          <div class="price-example__row price-example__row--total"><span>आपकी कुल लागत</span><span>कोई छिपे हुए शुल्क नहीं</span></div>
-        </div>
-        <p class="price-example__foot">आपूर्तिकर्ता मूल्य + एजेंट शुल्क + माल ढुलाई = आपके द्वारा भुगतान की जाने वाली पूरी राशि। और कुछ नहीं।</p>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- ═══ 通栏行动 Banner ═══ -->
 <section class="banner-cta banner-cta--dark">

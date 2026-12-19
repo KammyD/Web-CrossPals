@@ -1,4 +1,5 @@
 ---
+draft: true
 translationStatus: translated
 translationKey: supplier-vanished-deposit
 description: イギリスの販売者が無応答サプライヤーに30%のデポジットを失った事例。当社が信頼できる工場を特定し、マイルストーンごとの支払いを保証して注文を安全に再構築。詳細はこちら。

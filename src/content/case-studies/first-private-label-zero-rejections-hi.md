@@ -1,4 +1,5 @@
 ---
+draft: true
 translationStatus: translated
 translationKey: first-private-label-zero-rejections
 title: पहला प्राइवेट-लेबल ऑर्डर जिसे FBA ने बिना किसी रिजेक्शन के स्वीकार किया

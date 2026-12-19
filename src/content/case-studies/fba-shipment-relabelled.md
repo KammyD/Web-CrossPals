@@ -1,4 +1,5 @@
 ---
+draft: true
 translationStatus: published
 translationKey: fba-shipment-relabelled
 title: "An FBA shipment heading for rejection, relabelled in time"

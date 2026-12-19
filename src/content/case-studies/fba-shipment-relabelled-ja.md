@@ -1,4 +1,5 @@
 ---
+draft: true
 translationStatus: translated
 translationKey: fba-shipment-relabelled
 title: 差し戻されそうなFBA出荷を、間一髪で再ラベリング

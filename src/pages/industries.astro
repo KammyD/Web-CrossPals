@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Offers from "../components/Offers.astro";
+---
+
+<BaseLayout
+  title="Industries We Serve"
+  description="Compare sourcing requirements and inspection priorities for nine product categories in China."
+>
+  <div class="cp inner">
+    <section class="wrap pad">
+      <small>CrossPals / industries</small>
+      <h1>Industries we serve</h1>
+      <Offers type="industries" />
+      <a class="go" href="/contact/">
+        Get a quote →
+      </a>
+    </section>
+  </div>
+</BaseLayout>

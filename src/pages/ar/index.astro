@@ -163,19 +163,7 @@ const categories = ['المطبخ وتناول الطعام', 'المنزل وا
 </div>
 
 <!-- ═══ 信任带：服务场景标识 + 数字指标（替代原来的国家旗帜列表） ═══ -->
-<section class="trustbar" aria-label="ما نتعامل معه ومن نخدم">
-  <div class="container">
-    <p class="overline" style="margin-bottom:var(--s4);">توفير وتفتيش وتحضير المنتجات لبائعي أمازون وشوبيفاي</p>
-    <div class="regionwall reveal">
-      {categories.map(c => <span>{c}</span>)}
-    </div>
-    <ul class="trustmetrics reveal reveal-delay-1">
-      <li><b>47</b><span>عدد بائعي أمازون الذين نخدمهم</span></li>
-      <li><b>2.3 مليون دولار<em>+</em></b><span>البضائع الموردة</span></li>
-      <li><b>98<em>%</em></b><span>التسليم في الموعد</span></li>
-    </ul>
-  </div>
-</section>
+
 
 <!-- ═══ SERVICES — 每项带独立定价说明 ═══ -->
 <section class="section svc ledger">
@@ -238,7 +226,7 @@ const categories = ['المطبخ وتناول الطعام', 'المنزل وا
 
     <div class="hiw__cta reveal reveal-delay-2">
       <a href="/ar/contact" class="btn btn-primary">احصل على عرض أسعار مجاني</a>
-      <a href="/ar/case-studies" class="btn btn-ghost">اطّلع على دراسات الحالة</a>
+      
     </div>
   </div>
 </section>
@@ -326,82 +314,10 @@ const categories = ['المطبخ وتناول الطعام', 'المنزل وا
 </section>
 
 <!-- ═══ TESTIMONIALS — FBA 卖家格式 ═══ -->
-<section class="section testi">
-  <div class="container">
-    <div class="testi__head reveal">
-      <p class="overline">قصص النجاح</p>
-      <h2>بائعون على أمازون،<br/><em>طلبات حقيقية</em></h2>
-    </div>
 
-    <!-- 精选证言：文本左、头像右 -->
-    <blockquote class="pullquote pullquote--feat reveal">
-      <div class="pullquote__body">
-        <span class="pullquote__mark" aria-hidden="true">“</span>
-        <p>{testiFeatured.quote}</p>
-        <footer>
-          <span class="pullquote__name">{testiFeatured.name}</span>
-          <span class="pullquote__region">{testiFeatured.meta}</span>
-          <span class="pullquote__result">{testiFeatured.result}</span>
-        </footer>
-      </div>
-      <img class="pullquote__avatar" src={testiFeatured.avatar} alt={`${testiFeatured.name} — Amazon seller portrait`} loading="lazy" decoding="async" width="160" height="160" />
-    </blockquote>
-
-    <div class="testi__row">
-      {testiSmall.map((t, i) => (
-        <blockquote class:list={['pq-sm reveal', `reveal-delay-${i + 1}`]}>
-          <img class="pq-sm__avatar" src={t.avatar} alt={`${t.name} — Amazon seller portrait`} loading="lazy" decoding="async" width="56" height="56" />
-          <p>“{t.quote}”</p>
-          <footer>
-            <span class="pq-sm__name">{t.name}</span>
-            <span>{t.meta}</span>
-            <span class="text-seal">{t.result}</span>
-          </footer>
-        </blockquote>
-      ))}
-      <div class="testi__stat reveal reveal-delay-1">
-        <p class="overline overline--avo">سجلنا الحافل</p>
-        <div class="testi__bignum">47<span>+</span></div>
-        <p>خدمنا بائعين على أمازون، بضائع بقيمة 2.3 مليون دولار+، وتوصيل في الموعد بنسبة 98%.</p>
-        <a href="/ar/case-studies" class="btn btn-outline" style="margin-top:var(--s5);border-color:rgba(186,209,133,.4);color:rgba(255,255,255,.85);">اطلع على دراسات الحالة →</a>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- ═══ 定价说明区块（独立、透明） ═══ -->
-<section class="section pricing bg-parchment">
-  <div class="container pricing__wrap">
-    <div class="pricing__intro reveal">
-      <p class="overline">تسعير شفاف</p>
-      <h2>ترى التكلفة الكاملة<br/><em>قبل الالتزام</em></h2>
-      <p class="pricing__lead">لا يوجد "تواصل معنا للتسعير". لا زيادات مخفية في الشحن. إليك بالضبط كيف نتحصل.</p>
-    </div>
 
-    <div class="pricing__right">
-      <ul class="pricetable reveal reveal-delay-1">
-        {pricingFees.map(f => (
-          <li>
-            <span class="pricetable__label">{f.label}</span>
-            <span class="pricetable__value">{f.value}</span>
-            <span class="pricetable__note">{f.note}</span>
-          </li>
-        ))}
-      </ul>
-
-      <div class="price-example reveal reveal-delay-2">
-        <p class="price-example__title">مثال عملي — طلب بقيمة 1,000 دولار</p>
-        <div class="price-example__rows">
-          <div class="price-example__row"><span>سعر المورد (البضائع)</span><span>$1,000</span></div>
-          <div class="price-example__row"><span>رسوم الوسيط (8%)</span><span>$80</span></div>
-          <div class="price-example__row"><span>Freight</span><span>بناءً على عرض السعر الفعلي</span></div>
-          <div class="price-example__row price-example__row--total"><span>تكلفتك الكاملة</span><span>لا رسوم خفية</span></div>
-        </div>
-        <p class="price-example__foot">سعر المورد + رسوم الوسيط + الشحن = كل ما تدفعه. لا شيء آخر.</p>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- ═══ 通栏行动 Banner ═══ -->
 <section class="banner-cta banner-cta--dark">

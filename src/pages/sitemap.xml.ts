@@ -1,3 +1,4 @@
+import { services, industries } from '../data/procurement';
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { defaultLang, languageList, localePath } from '../i18n/utils';
@@ -26,7 +27,7 @@ export const GET: APIRoute = async ({ site }) => {
     if (translated.length) {
       altRoutes.push({ path: localePath(l.code, '/blog/'), priority: '0.7' });
       for (const p of translated) {
-        const slug = p.data.translationKey || p.slug.replace(new RegExp(`-${l.code}$`), '');
+        const slug = p.slug.replace(new RegExp(`-${l.code}$`), '');
         altRoutes.push({ path: localePath(l.code, `/blog/${slug}/`), priority: '0.6' });
       }
     }
@@ -36,7 +37,10 @@ export const GET: APIRoute = async ({ site }) => {
     { path: '/',                          priority: '1.0' },
     { path: '/services/',                 priority: '0.9' },
     { path: '/about/',                    priority: '0.7' },
-    { path: '/case-studies/',             priority: '0.8' },
+    { path: '/pricing/', priority: '0.8' },
+    { path: '/industries/', priority: '0.8' },
+    ...services.map(s=>({path:'/services/'+s.slug+'/',priority:'0.8'})),
+    ...industries.map(s=>({path:'/industries/'+s.slug+'/',priority:'0.8'})),
     { path: '/contact/',                  priority: '0.9' },
     { path: '/blog/',                     priority: '0.8' },
     ...posts.map(p => ({ path: `/blog/${p.slug}/`,            priority: '0.7' })),

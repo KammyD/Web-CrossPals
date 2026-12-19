@@ -1,4 +1,5 @@
 ---
+draft: true
 translationStatus: translated
 translationKey: first-private-label-zero-rejections
 title: أول طلب خاص بعلامة تجارية خاصّة يجتاز متطلبات FBA بدون أي رفض

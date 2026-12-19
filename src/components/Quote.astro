@@ -1,0 +1,22 @@
+---
+import ContactForm from "./ContactForm.astro";
+import { PHONE, EMAIL } from "../config/site";
+---
+
+<section id="quote" class="wrap pad split">
+  <div>
+    <small>Request a quote</small>
+    <h2>What do you need from China?</h2>
+    <p>
+      Tell us what you’re buying, how many units you need and where they’re
+      going. Add drawings or photos to your email before sending.
+    </p>
+    <a class="rowlink" href={"mailto:" + EMAIL.en}>
+      {EMAIL.en} <span>↗</span>
+    </a>
+    <a class="rowlink" href={PHONE.wa}>
+      WhatsApp · {PHONE.display} <span>↗</span>
+    </a>
+  </div>
+  <ContactForm />
+</section>

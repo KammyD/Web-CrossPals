@@ -1,4 +1,5 @@
 ---
+draft: true
 translationStatus: translated
 translationKey: first-private-label-zero-rejections
 title: 아마존 FBA 첫 프라이빗 라벨 주문, 반품 제로로 통과

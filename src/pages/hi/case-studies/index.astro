@@ -14,6 +14,7 @@ const cases = entriesForLang((await getCollection('case-studies')).filter(c => !
 
 const num = (i: number) => String(i + 1).padStart(2, '0');
 const fmt = (d: string) => fmtDate(PAGE_LANG, d, 'माहवर्ष');
+if (!cases.length) return Astro.redirect('/#reports');
 ---
 <BaseLayout title="केस स्टडीज" description="Amazon FBA विक्रेताओं के लिए CrossPals द्वारा सोर्स, जाँच एवं तैयार किए गए वास्तविक ऑर्डर — समस्या, हमने क्या किया, और परिणाम।" lang="hi">
 

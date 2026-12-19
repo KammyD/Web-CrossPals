@@ -1,4 +1,5 @@
 ---
+draft: true
 translationStatus: translated
 translationKey: supplier-vanished-deposit
 description: एक ब्रिटिश विक्रेता ने एक गायब आपूर्तिकर्ता को 30% अग्रिम भुगतान खो

@@ -1,4 +1,5 @@
 ---
+draft: true
 translationStatus: published
 translationKey: supplier-vanished-deposit
 

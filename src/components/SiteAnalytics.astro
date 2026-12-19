@@ -1,0 +1,67 @@
+---
+/** 放在各公共布局内，须传入站点实际使用的语言（或由 <html lang> 提供）。
+ *  维护源：astro-site-manager/cms-core/sitepilot/tracker-src/（CMS 单一来源）。
+ *  与 starter 版差异：localTest 通道 —— analytics.localTest=true 时允许 http://127.0.0.1 采集源
+ *  并向 tracker 传 data-demo="true"；生产（localTest 缺省/false）校验与 starter 完全一致。
+ */
+import siteConfig from '../../site.config.json';
+interface Props { locale?: string; collection?: string; contentId?: string; publicPath?: string; }
+const { locale = Astro.currentLocale || '', collection = '', contentId = '', publicPath = '' } = Astro.props;
+const config = siteConfig as { site?: {domain?: string}, analytics?: {
+  enabled?: boolean; siteId?: string; collectorOrigin?: string; sdkVersion?: string;
+  consentMode?: string; events?: string[]; goals?: string[]; localTest?: boolean;
+} };
+const a = config.analytics;
+const localTest = a?.localTest === true;
+const enabled = a?.enabled === true && (import.meta.env.PROD || localTest);
+let origin = '';
+let demo = false;
+if (enabled) {
+  if (localTest) {
+    // 本地端到端测试：站点构建产物由 127.0.0.1 测试服务器托管，采集端点必须同源。
+    const collector = new URL(a?.collectorOrigin || '');
+        if (!/^[a-z0-9][a-z0-9_-]{0,62}$/.test(a?.siteId || '') ||
+        collector.hostname !== '127.0.0.1' || collector.protocol !== 'http:' ||
+        a?.sdkVersion !== '1.1.0' || a?.consentMode !== 'opt_in' ||
+        !a.events?.includes('pageview') || !Array.isArray(a.goals)) {
+      throw new Error('SiteAnalytics(localTest): 检查 siteId、本地采集地址、版本和统计授权配置');
+    }
+    demo = true;
+  } else {
+    const prod = new URL(config.site?.domain || '');
+    const collector = new URL(a?.collectorOrigin || '');
+    if ([prod, collector].some(u => u.protocol !== 'https:' || u.username || u.password ||
+        /(^|\.)(example\.(com|net|org)|localhost|invalid|test|pages\.dev)$/.test(u.hostname) ||
+        u.pathname !== '/' || u.search || u.hash) ||
+        !/^[a-z0-9][a-z0-9_-]{0,62}$/.test(a?.siteId || '') ||
+        a?.sdkVersion !== '1.1.0' || a?.consentMode !== 'opt_in' ||
+        !a.events?.includes('pageview') || !Array.isArray(a.goals)) {
+      throw new Error('SiteAnalytics: 检查正式域名、采集地址、ID、版本和统计授权配置');
+    }
+    origin = prod.origin;
+  }
+}
+---
+{enabled && a && (
+  <div hidden data-asm-context data-locale={locale} data-collection={collection} data-content-id={contentId} data-asm-path={publicPath}>
+    {/* A 方案·默认采集：站点所有者决定；访客可显式拒绝（window.ASMAnalyticsConsent=false 或 ASMTrack.consent(false) 即退出） */}
+    <script is:inline>window.ASMAnalyticsConsent = window.ASMAnalyticsConsent !== false;</script>
+    {/* 文章外链自动标注：无 data-asm-goal 的站外链接，点击时自动记为 affiliate_click。
+        本监听在 tracker 的同阶段 capture 监听之前注册（deferred 脚本后执行），属性必定先设好。 */}
+    <script is:inline>
+      document.addEventListener('click', function (e) {
+        var el = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!el || el.hasAttribute('data-asm-goal')) return;
+        try {
+          var u = new URL(el.href, location.href);
+          if (u.origin !== location.origin && /^https?:$/.test(u.protocol))
+            el.setAttribute('data-asm-goal', 'affiliate_click');
+        } catch (_) { /* 统计不阻塞业务 */ }
+      }, true);
+    </script>
+    <script is:inline defer src={import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'assets/tracker-1.1.0.js'}
+      data-site={a.siteId} data-origin={origin} data-endpoint={a.collectorOrigin}
+      data-events={a.events?.join(',')} data-goals={a.goals?.join(',')}
+      data-consent="opt_in" {...(demo ? { 'data-demo': 'true' } : {})}></script>
+  </div>
+)}

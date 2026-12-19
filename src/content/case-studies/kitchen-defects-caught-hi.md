@@ -1,4 +1,5 @@
 ---
+draft: true
 translationStatus: translated
 translationKey: kitchen-defects-caught
 title: 500 यूनिट के ऑर्डर में 30% दोष दर — शिपमेंट से पहले पकड़ा गया

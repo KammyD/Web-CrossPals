@@ -1,4 +1,5 @@
 ---
+draft: true
 translationStatus: translated
 translationKey: kitchen-defects-caught
 title: معدل عيوب بنسبة 30% على طلبية 500 قطعة — تم اكتشافها قبل الشحن

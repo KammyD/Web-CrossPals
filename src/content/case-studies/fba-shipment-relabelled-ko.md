@@ -1,4 +1,5 @@
 ---
+draft: true
 translationStatus: translated
 translationKey: fba-shipment-relabelled
 title: 거부 위기에 처한 FBA 발송물, 제때 재라벨링 완료

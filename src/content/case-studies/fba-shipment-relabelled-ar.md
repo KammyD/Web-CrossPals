@@ -1,4 +1,5 @@
 ---
+draft: true
 translationStatus: translated
 translationKey: fba-shipment-relabelled
 title: شحنة FBA تتجه للرفض، تم إعادة وضع الملصقات في الوقت المناسب

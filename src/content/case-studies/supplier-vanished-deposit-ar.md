@@ -1,4 +1,5 @@
 ---
+draft: true
 translationStatus: translated
 translationKey: supplier-vanished-deposit
 description: بائع بريطاني خسر 30% كدفعة مقدمة لمورد توقف عن الرد. وجدنا مصنعًا

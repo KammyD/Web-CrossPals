@@ -230,5 +230,25 @@
         "message": "hello@crosspals.com 在 ContactForm.astro 与 404.astro 各写一遍，未引用 site.ts"
       }
     ]
+  },
+  "analytics": {
+    "enabled": true,
+    "siteId": "crosspals-com",
+    "profile": "b2b",
+    "collectorOrigin": "https://crosspals-tracker.xizeng909.workers.dev",
+    "sdkVersion": "1.1.0",
+    "consentMode": "opt_in",
+    "events": [
+      "pageview",
+      "click",
+      "scroll",
+      "form_start"
+    ],
+    "goals": [
+      "quote_click",
+      "whatsapp_click",
+      "email_click",
+      "catalog_download"
+    ]
   }
 }

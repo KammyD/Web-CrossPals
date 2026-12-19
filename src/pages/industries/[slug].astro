@@ -1,0 +1,38 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { industries } from "../../data/procurement";
+export function getStaticPaths() {
+  return industries.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props;
+const title = s.name + " Sourcing in China";
+---
+
+<BaseLayout title={title} description={s.products + ". " + s.check}>
+  <div class="cp inner">
+    <section class="wrap pad split">
+      <div>
+        <small>
+          <a href="/industries/">← All industries</a>
+        </small>
+        <h1>{title}</h1>
+        <p>{s.products}.</p>
+        <a class="go" href={"/contact/?scope=" + encodeURIComponent(s.name)}>
+          Request a quote →
+        </a>
+      </div>
+      <div>
+        <h3>Include in your brief</h3>
+        <p>{s.spec}.</p>
+        <h3>Suggested quality checks</h3>
+        <p>{s.check}</p>
+        <a class="rowlink" href="/services/product-sourcing/">
+          Product sourcing →
+        </a>
+        <a class="rowlink" href="/services/quality-inspection/">
+          Quality inspection →
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

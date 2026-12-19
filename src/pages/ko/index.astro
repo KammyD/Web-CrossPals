@@ -163,19 +163,7 @@ const categories = ['주방용품 & 식기', '가정용품 & 정원', '반려동
 </div>
 
 <!-- ═══ 信任带：服务场景标识 + 数字指标（替代原来的国家旗帜列表） ═══ -->
-<section class="trustbar" aria-label="우리가 다루는 것과 서비스 대상">
-  <div class="container">
-    <p class="overline" style="margin-bottom:var(--s4);">아마존 & Shopify 판매자를 위한 소싱, 품질 검사, FBA 준비 서비스</p>
-    <div class="regionwall reveal">
-      {categories.map(c => <span>{c}</span>)}
-    </div>
-    <ul class="trustmetrics reveal reveal-delay-1">
-      <li><b>47</b><span>서비스 제공된 아마존 판매자</span></li>
-      <li><b>$2.3M<em>+</em></b><span>공급된 제품 기준</span></li>
-      <li><b>98<em>%</em></b><span>정시 배송률</span></li>
-    </ul>
-  </div>
-</section>
+
 
 <!-- ═══ SERVICES — 每项带独立定价说明 ═══ -->
 <section class="section svc ledger">
@@ -238,7 +226,7 @@ const categories = ['주방용품 & 식기', '가정용품 & 정원', '반려동
 
     <div class="hiw__cta reveal reveal-delay-2">
       <a href="/ko/contact" class="btn btn-primary">무료 견적 받기</a>
-      <a href="/ko/case-studies" class="btn btn-ghost">사례 연구 보기</a>
+      
     </div>
   </div>
 </section>
@@ -326,82 +314,10 @@ const categories = ['주방용품 & 식기', '가정용품 & 정원', '반려동
 </section>
 
 <!-- ═══ TESTIMONIALS — FBA 卖家格式 ═══ -->
-<section class="section testi">
-  <div class="container">
-    <div class="testi__head reveal">
-      <p class="overline">성공 사례</p>
-      <h2>아마존 판매자,<br/><em>실제 주문</em></h2>
-    </div>
 
-    <!-- 精选证言：文本左、头像右 -->
-    <blockquote class="pullquote pullquote--feat reveal">
-      <div class="pullquote__body">
-        <span class="pullquote__mark" aria-hidden="true">“</span>
-        <p>{testiFeatured.quote}</p>
-        <footer>
-          <span class="pullquote__name">{testiFeatured.name}</span>
-          <span class="pullquote__region">{testiFeatured.meta}</span>
-          <span class="pullquote__result">{testiFeatured.result}</span>
-        </footer>
-      </div>
-      <img class="pullquote__avatar" src={testiFeatured.avatar} alt={`${testiFeatured.name} — Amazon seller portrait`} loading="lazy" decoding="async" width="160" height="160" />
-    </blockquote>
-
-    <div class="testi__row">
-      {testiSmall.map((t, i) => (
-        <blockquote class:list={['pq-sm reveal', `reveal-delay-${i + 1}`]}>
-          <img class="pq-sm__avatar" src={t.avatar} alt={`${t.name} — Amazon seller portrait`} loading="lazy" decoding="async" width="56" height="56" />
-          <p>“{t.quote}”</p>
-          <footer>
-            <span class="pq-sm__name">{t.name}</span>
-            <span>{t.meta}</span>
-            <span class="text-seal">{t.result}</span>
-          </footer>
-        </blockquote>
-      ))}
-      <div class="testi__stat reveal reveal-delay-1">
-        <p class="overline overline--avo">우리의 실적</p>
-        <div class="testi__bignum">47<span>+</span></div>
-        <p>아마존 판매자 지원, 230만 달러 이상의 상품 공급, 98% 정시 배송률</p>
-        <a href="/ko/case-studies" class="btn btn-outline" style="margin-top:var(--s5);border-color:rgba(186,209,133,.4);color:rgba(255,255,255,.85);">사례 연구 보기 →</a>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- ═══ 定价说明区块（独立、透明） ═══ -->
-<section class="section pricing bg-parchment">
-  <div class="container pricing__wrap">
-    <div class="pricing__intro reveal">
-      <p class="overline">투명한 가격 정책</p>
-      <h2>전체 비용 확인 가능<br/><em>구독 전 확인 사항</em></h2>
-      <p class="pricing__lead">"가격 문의" 같은 건 없어요. 숨은 배송비 인상도 없죠. 저희는 정확히 이렇게 요금을 청구합니다.</p>
-    </div>
 
-    <div class="pricing__right">
-      <ul class="pricetable reveal reveal-delay-1">
-        {pricingFees.map(f => (
-          <li>
-            <span class="pricetable__label">{f.label}</span>
-            <span class="pricetable__value">{f.value}</span>
-            <span class="pricetable__note">{f.note}</span>
-          </li>
-        ))}
-      </ul>
-
-      <div class="price-example reveal reveal-delay-2">
-        <p class="price-example__title">실제 예시 — $1,000 상품 주문 시</p>
-        <div class="price-example__rows">
-          <div class="price-example__row"><span>공급업체 가격 (제품)</span><span>$1,000</span></div>
-          <div class="price-example__row"><span>에이전트 수수료 (8%)</span><span>$80</span></div>
-          <div class="price-example__row"><span>Freight</span><span>실제 견적 기준</span></div>
-          <div class="price-example__row price-example__row--total"><span>총 소요 비용</span><span>숨은 비용 없음</span></div>
-        </div>
-        <p class="price-example__foot">공급업체 가격 + 에이전트 수수료 + 배송비 = 지불하실 전액. 추가 비용 없습니다.</p>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- ═══ 通栏行动 Banner ═══ -->
 <section class="banner-cta banner-cta--dark">

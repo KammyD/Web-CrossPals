@@ -1,0 +1,55 @@
+---
+import { groups, services, industries, plans } from "../data/procurement";
+const { type } = Astro.props;
+---
+
+{type === "services" && (
+  <div class="cp-grid four">
+    {groups.map((group, i) => (
+      <article>
+        <small>0{i + 1}</small>
+        <h3>{group}</h3>
+        {services.slice(i * 3, i * 3 + 3).map((s) => (
+          <a class="rowlink" href={"/services/" + s.slug + "/"}>
+            {s.name}
+            <span>↗</span>
+          </a>
+        ))}
+      </article>
+    ))}
+  </div>
+)}
+{type === "industries" && (
+  <div class="cp-grid">
+    {industries.map((s) => (
+      <a class="rowlink" href={"/industries/" + s.slug + "/"}>
+        {s.name}
+        <span>↗</span>
+      </a>
+    ))}
+  </div>
+)}
+{type === "pricing" && (
+  <>
+    <div class="cp-grid">
+      {plans.map(([title, fee, body]) => (
+        <article>
+          <small>{fee}</small>
+          <h3>{title}</h3>
+          <p>{body}</p>
+          <a
+            class="rowlink"
+            href={"/contact/?scope=" + encodeURIComponent(title)}
+          >
+            Request a quote <span>→</span>
+          </a>
+        </article>
+      ))}
+    </div>
+    <p class="fine">
+      You pay suppliers directly. CrossPals does not advance funds or hold
+      stock. Travel, testing, freight and other third-party costs are itemized
+      separately for approval.
+    </p>
+  </>
+)}

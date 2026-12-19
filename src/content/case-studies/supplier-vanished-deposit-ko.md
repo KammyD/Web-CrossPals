@@ -1,4 +1,5 @@
 ---
+draft: true
 translationStatus: translated
 translationKey: supplier-vanished-deposit
 description: 영국 판매자가 연락두절된 공급업체에 30% 계약금을 잃었습니다. 검증된 공장을 찾아 단계별 결제로 안전하게 주문을 재구성한 사례를 확인하세요.

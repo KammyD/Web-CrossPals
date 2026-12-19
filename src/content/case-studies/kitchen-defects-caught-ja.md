@@ -1,4 +1,5 @@
 ---
+draft: true
 translationStatus: translated
 translationKey: kitchen-defects-caught
 title: 500個の注文で30%の不良率 — 出荷前に発見

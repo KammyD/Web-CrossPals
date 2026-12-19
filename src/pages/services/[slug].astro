@@ -1,0 +1,43 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { services } from "../../data/procurement";
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props;
+const title = s.name + " in China";
+---
+
+<BaseLayout title={title} description={s.goal + ". " + s.output + "."}>
+  <div class="cp inner">
+    <section class="wrap pad split">
+      <div>
+        <small>
+          <a href="/services/">← All services</a>
+        </small>
+        <h1>{title}</h1>
+        <p>
+          {s.goal}. We quote this service {s.fee}, with external expenses listed
+          separately.
+        </p>
+        <a class="go" href={"/contact/?scope=" + encodeURIComponent(s.name)}>
+          Request a quote →
+        </a>
+      </div>
+      <div>
+        <h3>Scope & process</h3>
+        {s.steps.map((step, i) => (
+          <p class="step">
+            0{i + 1}　{step}
+          </p>
+        ))}
+        <h3>What you receive</h3>
+        <p>{s.output}.</p>
+        <details open>
+          <summary>{s.q}</summary>
+          <p>{s.answer}</p>
+        </details>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

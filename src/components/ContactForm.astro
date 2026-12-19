@@ -18,11 +18,7 @@ const l = {
   pp: t('contact_ph_product'), bp: t('contact_ph_budget'), mp: t('contact_ph_msg'),
 };
 ---
-<form class="cform" action="https://api.web3forms.com/submit" method="POST">
-  <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_KEY" />
-  <input type="hidden" name="subject" value="New CrossPals Inquiry" />
-  <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
-
+<form class="cform" action={`mailto:${mail}`} method="post" enctype="text/plain">
   <div class="cform__row">
     <div class="cform__field">
       <label for="cf-name">{l.name}</label>
@@ -56,10 +52,22 @@ const l = {
       {l.submit}
       <svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </button>
-    <p class="cform__note">🌿 {l.note}</p>
+    <p class="cform__note">{l.note}</p>
   </div>
   <p class="cform__fallback">{l.fb} <a href={`mailto:${mail}`}>{mail}</a></p>
 </form>
+<script>
+  document.querySelectorAll<HTMLFormElement>('.cform').forEach(form => {
+    const scope = new URLSearchParams(location.search).get('scope');
+    const message = form.querySelector('textarea');
+    if (scope && message) message.value = scope + '\n';
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const lines = Array.from(new FormData(form), ([key,value]) => key + ': ' + value);
+      location.href = form.action + '?subject=CrossPals%20sourcing%20inquiry&body=' + encodeURIComponent(lines.join('\r\n'));
+    });
+  });
+</script>
 
 <style>
   .cform { display:flex; flex-direction:column; gap:var(--s5); }

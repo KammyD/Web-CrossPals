@@ -94,7 +94,7 @@ const jaPostsRaw = (await getCollection('blog'))
   .slice(0, 3);
 
 const jaPosts = jaPostsRaw.map(p => {
-  const slug = p.data.translationKey || p.slug.replace(new RegExp(`-${PAGE_LANG}$`), '');
+  const slug = p.slug.replace(new RegExp(`-${PAGE_LANG}$`), '');
   return { slug, cat: p.data.category, title: p.data.title, time: p.data.readTime, cover: p.data.cover };
 });
 
@@ -176,19 +176,7 @@ const categories = ['キッチン・ダイニング', 'ホーム・ガーデン'
 </div>
 
 <!-- ═══ 信任带：服务场景标识 + 数字指标（替代原来的国家旗帜列表） ═══ -->
-<section class="trustbar" aria-label="取り扱い分野と対象のお客様">
-  <div class="container">
-    <p class="overline" style="margin-bottom:var(--s4);">Amazon・Shopify出品者向け 調達・検品・前処理サービスのカテゴリー：</p>
-    <div class="regionwall reveal">
-      {categories.map(c => <span>{c}</span>)}
-    </div>
-    <ul class="trustmetrics reveal reveal-delay-1">
-      <li><b>47</b><span>対応可能なAmazon出品者</span></li>
-      <li><b>$2.3M<em>+</em></b><span>調達商品総額</span></li>
-      <li><b>98<em>%</em></b><span>期日内配送</span></li>
-    </ul>
-  </div>
-</section>
+
 
 <!-- ═══ SERVICES — 每项带独立定价说明 ═══ -->
 <section class="section svc ledger">
@@ -252,7 +240,7 @@ const categories = ['キッチン・ダイニング', 'ホーム・ガーデン'
 
     <div class="hiw__cta reveal reveal-delay-2">
       <a href={localePath(PAGE_LANG, '/contact')} class="btn btn-primary">無料見積もりを取得</a>
-      <a href={localePath(PAGE_LANG, '/case-studies')} class="btn btn-ghost">事例を見る</a>
+      
     </div>
   </div>
 </section>
@@ -340,82 +328,10 @@ const categories = ['キッチン・ダイニング', 'ホーム・ガーデン'
 </section>
 
 <!-- ═══ TESTIMONIALS — FBA 卖家格式 ═══ -->
-<section class="section testi">
-  <div class="container">
-    <div class="testi__head reveal">
-      <p class="overline">成功事例</p>
-      <h2>Amazon出品者<br/><em>実際の注文</em></h2>
-    </div>
 
-    <!-- 精选证言：文本左、头像右 -->
-    <blockquote class="pullquote pullquote--feat reveal">
-      <div class="pullquote__body">
-        <span class="pullquote__mark" aria-hidden="true">“</span>
-        <p>{testiFeatured.quote}</p>
-        <footer>
-          <span class="pullquote__name">{testiFeatured.name}</span>
-          <span class="pullquote__region">{testiFeatured.meta}</span>
-          <span class="pullquote__result">{testiFeatured.result}</span>
-        </footer>
-      </div>
-      <img class="pullquote__avatar" src={testiFeatured.avatar} alt={`${testiFeatured.name} — Amazon出品者の肖像`} loading="lazy" decoding="async" width="160" height="160" />
-    </blockquote>
-
-    <div class="testi__row">
-      {testiSmall.map((t, i) => (
-        <blockquote class:list={['pq-sm reveal', `reveal-delay-${i + 1}`]}>
-          <img class="pq-sm__avatar" src={t.avatar} alt={`${t.name} — Amazon出品者の肖像`} loading="lazy" decoding="async" width="56" height="56" />
-          <p>“{t.quote}”</p>
-          <footer>
-            <span class="pq-sm__name">{t.name}</span>
-            <span>{t.meta}</span>
-            <span class="text-seal">{t.result}</span>
-          </footer>
-        </blockquote>
-      ))}
-      <div class="testi__stat reveal reveal-delay-1">
-        <p class="overline overline--avo">これまでの実績</p>
-        <div class="testi__bignum">47<span>+</span></div>
-        <p>Amazon出品者対応数、230万ドル以上の調達商品金額、98%の期日内配送率を達成。</p>
-        <a href={localePath(PAGE_LANG, '/case-studies')} class="btn btn-outline" style="margin-top:var(--s5);border-color:rgba(186,209,133,.4);color:rgba(255,255,255,.85);">事例を見る →</a>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- ═══ 定价说明区块（独立、透明） ═══ -->
-<section class="section pricing bg-parchment">
-  <div class="container pricing__wrap">
-    <div class="pricing__intro reveal">
-      <p class="overline">透明な料金</p>
-      <h2>ご契約前に<br/><em>全体の費用が見えます</em></h2>
-      <p class="pricing__lead">「価格はお問い合わせ」はありません。運賃に隠れた上乗せもありません。当社の料金体系は以下の通りです。</p>
-    </div>
 
-    <div class="pricing__right">
-      <ul class="pricetable reveal reveal-delay-1">
-        {pricingFees.map(f => (
-          <li>
-            <span class="pricetable__label">{f.label}</span>
-            <span class="pricetable__value">{f.value}</span>
-            <span class="pricetable__note">{f.note}</span>
-          </li>
-        ))}
-      </ul>
-
-      <div class="price-example reveal reveal-delay-2">
-        <p class="price-example__title">計算例 — $1,000のご注文</p>
-        <div class="price-example__rows">
-          <div class="price-example__row"><span>サプライヤー価格（商品）</span><span>$1,000</span></div>
-          <div class="price-example__row"><span>エージェント手数料（8%）</span><span>$80</span></div>
-          <div class="price-example__row"><span>運賃</span><span>実勢見積もり通り</span></div>
-          <div class="price-example__row price-example__row--total"><span>お支払い総額</span><span>隠れた手数料なし</span></div>
-        </div>
-        <p class="price-example__foot">サプライヤー価格＋エージェント手数料＋運賃＝お支払い総額。他には何もありません。</p>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- ═══ 通栏行动 Banner ═══ -->
 <section class="banner-cta banner-cta--dark">

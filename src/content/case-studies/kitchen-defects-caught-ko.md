@@ -1,4 +1,5 @@
 ---
+draft: true
 translationStatus: translated
 translationKey: kitchen-defects-caught
 title: 500개 주문의 30% 불량률 — 출하 전 적발

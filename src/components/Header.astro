@@ -7,7 +7,11 @@ const lang    = getLangFromUrl(Astro.url);
 const t       = useTranslations(lang);
 const path    = Astro.url.pathname;
 
-const nav = [
+const nav = lang === 'en' ? [
+  {key:'Home',href:'/'}, {key:'Services',href:'/services'},
+  {key:'Industries',href:'/industries'}, {key:'Pricing',href:'/pricing'},
+  {key:'Resources',href:'/blog'}, {key:'About',href:'/about'}
+] : [
   { key: 'nav_home',     href: '/'         },
   { key: 'nav_services', href: '/services'  },
   { key: 'nav_about',    href: '/about'     },
@@ -32,7 +36,7 @@ const showLang = isMultilingual && languageList.length >= 2;
 const langTargets: Record<string, string> = {};
 
 if (showLang) {
-  const base = basePathOf(path);
+  const base = path.replace(/\/$/, '') === '/404' ? '/' : basePathOf(path);
   const m = base.match(/^\/blog\/([^/]+)\/?$/);          // 博客详情
   const isList = /^\/blog\/?$/.test(base);               // 博客列表
 
@@ -89,7 +93,7 @@ if (showLang) {
           href={navHref(item.href)}
           class:list={['hdr__link', { 'hdr__link--on': active(item.href) }]}
         >
-          {t(item.key)}
+          {lang === 'en' ? item.key : t(item.key)}
         </a>
       ))}
     </nav>
@@ -170,7 +174,7 @@ if (showLang) {
           style={`--i:${i}`}
         >
           <span class="drawer__idx">0{i + 1}</span>
-          <span class="drawer__label">{t(item.key)}</span>
+          <span class="drawer__label">{lang === 'en' ? item.key : t(item.key)}</span>
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M3 8h10M8 3l5 5-5 5"/>
           </svg>

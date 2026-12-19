@@ -4,6 +4,8 @@ import Footer from '../components/Footer.astro';
 import { SITE_URL, PHONE, EMAIL, COMPANY } from '../config/site';
 import { useTranslations } from '../i18n/utils';
 import '../styles/global.css';
+import '../styles/procurement.css';
+import SiteAnalytics from '../components/SiteAnalytics.astro';
 
 interface Props {
   title: string;
@@ -15,7 +17,7 @@ interface Props {
   /** hreflang 互指表：语言码 → 该语言版本的路径（只在真实存在对应版本时传，组必须完整） */
   alternates?: Record<string, string>;
 }
-const DEFAULT_DESC = 'CrossPals — Trusted China sourcing for global entrepreneurs. Product finding, quality inspection, purchasing, and shipping.';
+const DEFAULT_DESC = 'CrossPals — Trusted China sourcing for importers, wholesalers and brands. Product finding, quality inspection, purchasing, and shipping.';
 const {
   title,
   description = DEFAULT_DESC,
@@ -52,8 +54,8 @@ const ORG = {
     addressRegion: COMPANY.addressParts.region,
     addressCountry: COMPANY.addressParts.country,
   },
-  description: 'China sourcing partner for global entrepreneurs: product finding, supplier verification, quality inspection, purchasing, and door-to-door shipping.',
-  areaServed: ['Africa', 'Latin America', 'Southeast Asia', 'Middle East'],
+  description: 'China sourcing partner for importers, wholesalers and brands: product finding, supplier verification, quality inspection, purchasing, and door-to-door shipping.',
+  areaServed: 'Worldwide',
 };
 const jsonLd = article
   ? {
@@ -121,5 +123,6 @@ const jsonLd = article
       );
       document.querySelectorAll('.reveal, .reveal-up, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
     </script>
+    <SiteAnalytics />
   </body>
 </html>

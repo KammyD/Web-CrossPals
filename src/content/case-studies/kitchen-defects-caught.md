@@ -1,4 +1,5 @@
 ---
+draft: true
 translationStatus: published
 translationKey: kitchen-defects-caught
 title: "A 30% defect rate on a 500-unit order — caught before it shipped"

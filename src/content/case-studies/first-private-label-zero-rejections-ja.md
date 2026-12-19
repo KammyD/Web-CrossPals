@@ -1,4 +1,5 @@
 ---
+draft: true
 translationStatus: translated
 translationKey: first-private-label-zero-rejections
 title: 初のプライベートブランド注文でFBA拒否ゼロを達成

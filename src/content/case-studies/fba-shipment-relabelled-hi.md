@@ -1,4 +1,5 @@
 ---
+draft: true
 translationStatus: translated
 translationKey: fba-shipment-relabelled
 title: अस्वीकृति की ओर जा रहा एक एफबीए शिपमेंट, समय पर पुनः लेबल किया गया
