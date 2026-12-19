@@ -1,20 +1,187 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Offers from "../components/Offers.astro";
+import Hero from "../components/buying/Hero.astro";
+import Questions from "../components/buying/Questions.astro";
+import Compare from "../components/buying/Compare.astro";
+import Icon from "../components/Icon.astro";
+import { groups, services } from "../data/procurement";
+const stages = [
+  {
+    id: "suppliers",
+    icon: "sourcing",
+    heading: "Find the right supplier",
+    intro:
+      "Start here if you have a product in mind or need to check a factory before paying a deposit.",
+    choice:
+      "A license check helps identify the company. A site audit shows you where and how the work is done.",
+  },
+  {
+    id: "development",
+    icon: "package",
+    heading: "Get the sample right",
+    intro:
+      "Turn a reference product or sketch into a sample your factory can reproduce, including the packaging.",
+    choice:
+      "If only the logo changes, start with a print proof. Changes to shape, fit or function usually need a prototype.",
+  },
+  {
+    id: "quality",
+    icon: "inspection",
+    heading: "Control cost and quality",
+    intro:
+      "Agree on comparable costs, track what has actually been made and check finished goods before authorizing shipment.",
+    choice:
+      "For a repeat order, send the previous approved sample and a list of defects to watch for. An inspector can use both on the factory floor.",
+  },
+  {
+    id: "delivery",
+    icon: "shipping",
+    heading: "Coordinate delivery and reorders",
+    intro:
+      "Align factory completion dates with freight cutoffs and keep control of orders spread across several suppliers.",
+    choice:
+      "For combined freight, compare the saving on transport with the cost of waiting for the last supplier.",
+  },
+] as const;
 ---
 
 <BaseLayout
-  title="China Sourcing Services"
-  description="Explore twelve sourcing services from factory verification to shipment coordination."
+  title="China Sourcing Services | Factory Audits, Product Development & QC"
+  description="Explore 12 China sourcing services. Compare suppliers, approve samples, manage production and check orders before shipment. View sample reports and compare quotes."
 >
-  <div class="cp inner">
-    <section class="wrap pad">
-      <small>CrossPals / services</small>
-      <h1>China sourcing services</h1>
-      <Offers type="services" />
-      <a class="go" href="/contact/">
-        Get a quote →
-      </a>
+  <div class="cp buying">
+    <Hero
+      category="Services"
+      title="China sourcing services"
+      lead="Find a factory, develop a product or check an order before it ships. Choose one task or bring us in to manage the purchase from start to finish."
+      image="/img/procurement/services-hero.webp"
+      alt="Buyer and factory engineer examining a machined part"
+      cta="Discuss your project"
+      href="/contact/?scope=China%20sourcing"
+      jump="#catalog"
+      label="Explore all 12 services"
+      panoramic
+    />
+    <nav class="stage-nav" aria-label="Jump to a sourcing stage">
+      <div class="wrap">
+        {stages.map((g, i) => (
+          <a href={"#" + g.id}>
+            <Icon name={g.icon} size={32} />
+            <div>
+              <b>0{i + 1}</b>
+              {groups[i]}
+            </div>
+            <span>↓</span>
+          </a>
+        ))}
+      </div>
+    </nav>
+    <div id="catalog">
+      {stages.map((stage, i) => (
+        <section class="stage" id={stage.id}>
+          <div class="wrap block">
+            <div class="stage-head">
+              <div>
+                <small>
+                  0{i + 1}　/　{groups[i]}
+                </small>
+                <h2>{stage.heading}</h2>
+              </div>
+              <p>{stage.intro}</p>
+            </div>
+            <div class="links-grid service-cards">
+              {services.slice(i * 3, i * 3 + 3).map((s) => (
+                <a href={"/services/" + s.slug + "/"}>
+                  <img
+                    loading="lazy"
+                    src={s.image}
+                    alt=""
+                    width="504"
+                    height="333"
+                  />
+                  <div>
+                    <h3>
+                      {s.name}
+                      <span>↗</span>
+                    </h3>
+                    <p>{s.goal}.</p>
+                    <div class="output">
+                      <b>You receive</b>
+                      {s.output}
+                    </div>
+                  </div>
+                </a>
+              ))}
+            </div>
+            <div class="field-tip">
+              <Icon name="compass" size={23} />
+              <p>{stage.choice}</p>
+            </div>
+          </div>
+        </section>
+      ))}
+    </div>
+    <section class="decision">
+      <div class="wrap block">
+        <div>
+          <small>Before you release an order</small>
+          <h2>Who makes each decision?</h2>
+          <p>
+            We gather the evidence and follow up in China. Your team keeps
+            control of purchase commitments, supplier payments and shipment
+            release.
+          </p>
+          <a class="text-link" href="/pricing/">
+            Compare service plans →
+          </a>
+        </div>
+        <div>
+          {[
+            [
+              "Supplier selection",
+              "Compare quotes and verification findings. You choose the supplier and agree on payment terms.",
+            ],
+            [
+              "Production approval",
+              "Review the sample, drawings and packing proof. You sign off on the version the factory will make.",
+            ],
+            [
+              "Shipment release",
+              "Check the inspection report and corrective work. You decide whether to ship, rework or reinspect.",
+            ],
+          ].map(([h, p], i) => (
+            <div class="decision-step">
+              <b>0{i + 1}</b>
+              <div>
+                <h3>{h}</h3>
+                <p>{p}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
+    <Compare />
+    <Questions
+      scope="Procurement services"
+      faq={[
+        [
+          "Can you inspect goods from a supplier I already use?",
+          "Yes. Share the order, factory address, readiness date and the defects that matter most. We can quote a standalone visit.",
+        ],
+        [
+          "Should I book an audit or a product inspection?",
+          "Choose an audit to review how a site works before awarding an order. Choose an inspection to check a specific production batch against approved requirements.",
+        ],
+        [
+          "How are your fees separated from the factory price?",
+          "We agree on a task fee, order-based fee or monthly scope before work begins. Your company pays the supplier directly. Travel, testing and freight are listed separately.",
+        ],
+        [
+          "What should I send if I only have an idea?",
+          "Send a reference photo, target quantity, intended use and destination. Mark the details that cannot change. We can identify which points need a sample or an engineering review.",
+        ],
+      ]}
+    />
   </div>
 </BaseLayout>

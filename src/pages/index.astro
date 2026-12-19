@@ -4,10 +4,10 @@ import Offers from "../components/Offers.astro";
 import Icon from "../components/Icon.astro";
 import Quote from "../components/Quote.astro";
 const buyers = [
-  ["global", "Importers", "Compare landed costs"],
-  ["package", "Wholesalers", "Plan repeat orders"],
-  ["factory", "Brands", "Develop private labels"],
-  ["shipping", "Online retailers", "Coordinate fulfillment"],
+  ["hero-warehouse", "Importers", "Compare landed costs"],
+  ["g-market", "Wholesalers", "Plan repeat orders"],
+  ["blog-packaging", "Brands", "Develop private labels"],
+  ["blog-products", "Online retailers", "Coordinate fulfillment"],
 ] as const;
 const reports = [
   [
@@ -95,9 +95,9 @@ const reports = [
     <section class="buyers">
       <div class="wrap">
         <small>Who we serve</small>
-        {buyers.map(([icon, title, body]) => (
+        {buyers.map(([photo, title, body]) => (
           <div>
-            <Icon name={icon} size={32} />
+            <img src={"/img/"+photo+".webp"} alt="" loading="lazy" width="60" height="60" />
             <div>
               <b>{title}</b>
               <p>{body}</p>
@@ -110,15 +110,17 @@ const reports = [
       <small>Our services</small>
       <h2>From supplier search to shipment</h2>
       <Offers type="services" />
+      <a class="go" href="/services/">Compare all 12 services →</a>
     </section>
     <section class="tint">
-      <div class="wrap pad split">
+      <div class="wrap pad">
         <div>
           <small>Industries</small>
           <h2>What are you sourcing?</h2>
           <p>Explore product specifications and quality checks by category.</p>
         </div>
         <Offers type="industries" />
+        <a class="go" href="/industries/">Explore industry buying guides →</a>
       </div>
     </section>
     <section class="wrap pad split">
@@ -164,6 +166,7 @@ const reports = [
             ],
           ].map(([title, body], i) => (
             <article>
+              <img loading="lazy" alt="" width="504" height="333" src={"/img/"+["procurement/brief","sourcing-1688","procurement/production","procurement/shipment"][i]+".webp"} />
               <small>0{i + 1}</small>
               <h3>{title}</h3>
               <p>{body}</p>
@@ -196,10 +199,12 @@ const reports = [
         <div>
           <small>Our deliverables</small>
           <h2>See what you receive</h2>
+          <img class="feature-photo" loading="lazy" src="/img/procurement/reports.webp" alt="" width="504" height="333" />
           <p>
             Open a report to preview its contents. These examples use fictional
             data to illustrate the format.
           </p>
+          <a class="rowlink" href="/blog/#library">Browse report samples and checklists <span>→</span></a>
         </div>
         <div>
           {reports.map(([name, ...rows], i) => (
@@ -217,12 +222,14 @@ const reports = [
       <small>Service plans</small>
       <h2>Choose how we work together</h2>
       <Offers type="pricing" />
+      <a class="go" href="/pricing/">Explore fees and exclusions →</a>
     </section>
     <section class="tint">
       <div class="wrap pad split">
         <div>
           <small>Resources & FAQ</small>
           <h2>Before you place an order</h2>
+          <img class="feature-photo" loading="lazy" src="/img/blog-safety.webp" alt="" width="504" height="333" />
           <a class="rowlink" href="/blog/">
             Read our sourcing guides <span>→</span>
           </a>

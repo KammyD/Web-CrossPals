@@ -11,22 +11,6 @@
       {
         "code": "en",
         "default": true
-      },
-      {
-        "code": "ja",
-        "label": "日本語"
-      },
-      {
-        "code": "hi",
-        "label": "हिन्दी"
-      },
-      {
-        "code": "ko",
-        "label": "한국어"
-      },
-      {
-        "code": "ar",
-        "label": "العربية"
       }
     ],
     "i18n": {

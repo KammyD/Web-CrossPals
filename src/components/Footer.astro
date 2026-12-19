@@ -43,6 +43,7 @@ const company = [
     <div class="footer__col">
       <h5>{t('footer_company')}</h5>
       <ul>
+        {lang === 'en' && <><li><a href="/industries/">Industries</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/blog/#library">Report samples</a></li></>}
         {company.map(c => <li><a href={navPath(lang,c.href)}>{t(c.labelKey)}</a></li>)}
       </ul>
     </div>
@@ -66,7 +67,7 @@ const company = [
   <div class="footer__bar">
     <div class="container footer__bar-inner">
       <p>© {new Date().getFullYear()} CrossPals — {t('footer_rights')}</p>
-      <p class="footer__made">A CrossPals Trade Ledger · Est. MMXXVI</p>
+      <p class="footer__made">{COMPANY.address.en}</p>
     </div>
   </div>
 </footer>
@@ -130,4 +131,8 @@ const company = [
     .footer__top { grid-template-columns:1fr; }
     .footer__bar-inner { flex-direction:column; text-align:center; }
   }
+  .footer:lang(en) {--warm-100:#f1f6f1;--text-body:#36554b;--text-muted:#47675b;--text-faint:#47675b;--seal:#206444;--border-light:#cbdad2;}
+  .footer:lang(en) .footer__col h5::after{background:var(--border-light)}
+  .footer:lang(en) .footer__col h5{font-size:12px}
+  .footer:lang(en) .footer__col a{font-size:14px}
 </style>

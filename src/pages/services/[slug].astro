@@ -1,43 +1,143 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { services } from "../../data/procurement";
+import { services, groups } from "../../data/procurement";
+import { serviceGuides } from "../../data/service-guides";
+import Hero from "../../components/buying/Hero.astro";
+import Matrix from "../../components/buying/Matrix.astro";
+import Questions from "../../components/buying/Questions.astro";
+import Related from "../../components/buying/Related.astro";
 export function getStaticPaths() {
-  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+  return services.map((s, i) => ({
+    params: { slug: s.slug },
+    props: { s, group: groups[Math.floor(i / 3)] },
+  }));
 }
-const { s } = Astro.props;
+const { s, group } = Astro.props;
+const guide = serviceGuides[s.slug];
 const title = s.name + " in China";
 ---
 
-<BaseLayout title={title} description={s.goal + ". " + s.output + "."}>
-  <div class="cp inner">
-    <section class="wrap pad split">
-      <div>
-        <small>
-          <a href="/services/">← All services</a>
-        </small>
-        <h1>{title}</h1>
-        <p>
-          {s.goal}. We quote this service {s.fee}, with external expenses listed
-          separately.
-        </p>
-        <a class="go" href={"/contact/?scope=" + encodeURIComponent(s.name)}>
-          Request a quote →
-        </a>
+<BaseLayout
+  title={title}
+  description={
+    s.goal +
+    ". " +
+    s.output +
+    ". See the process, fee basis and a downloadable example."
+  }
+>
+  <div class="cp buying">
+    <Hero
+      category="Services"
+      parent="/services/"
+      title={title}
+      lead={guide.problem}
+      image={s.image}
+      alt={s.name}
+      cta="Request a quote"
+      href={"/contact/?scope=" + encodeURIComponent(s.name)}
+      jump="#example"
+      label="See a sample report"
+    />
+    <nav class="section-nav" aria-label="Service guide">
+      <div class="wrap">
+        <a href="#process">What we do</a>
+        <a href="#example">Sample deliverable</a>
+        <a href="#prepare">What to send</a>
+        <a href="#fees">Fees & exclusions</a>
+        <a href="#faq">FAQ</a>
       </div>
-      <div>
-        <h3>Scope & process</h3>
+    </nav>
+    <section class="wrap block" id="process">
+      <small>{group}</small>
+      <h2>{s.goal}</h2>
+      <div class="work-steps">
         {s.steps.map((step, i) => (
-          <p class="step">
-            0{i + 1}　{step}
-          </p>
+          <div>
+            <b>0{i + 1}</b>
+            <h3>{step}</h3>
+            <p>{guide.scope[i]}</p>
+          </div>
         ))}
-        <h3>What you receive</h3>
-        <p>{s.output}.</p>
-        <details open>
-          <summary>{s.q}</summary>
-          <p>{s.answer}</p>
-        </details>
       </div>
     </section>
+    <section class="wash" id="example">
+      <div class="wrap block">
+        <small>Sample deliverable</small>
+        <h2>{guide.example}</h2>
+        <p class="intro">
+          <strong>What you receive</strong> · {s.output}. Here is an excerpt
+          showing how the findings inform your decision.
+        </p>
+        <Matrix
+          columns={["Item", "Example finding", "Action or implication"]}
+          rows={guide.findings}
+          file={s.slug + "-example"}
+          title={"Illustrative example — " + guide.example}
+        />
+        <div class="takeaway">
+          <b>Buyer decision</b>
+          <p>{guide.decision}</p>
+        </div>
+      </div>
+    </section>
+    <section class="wrap block story" id="prepare">
+      <img
+        loading="lazy"
+        width="504"
+        height="333"
+        src={
+          s.slug === "sample-management"
+            ? "/img/procurement/development.webp"
+            : "/img/procurement/brief.webp"
+        }
+        alt="Preparing product specifications"
+      />
+      <div class="request-list">
+        <small>Project handover</small>
+        <h2>What to send us</h2>
+        <ul>
+          {guide.inputs.map((input) => (
+            <li>{input}</li>
+          ))}
+        </ul>
+        <a
+          class="text-link"
+          href={
+            "/contact/?scope=" +
+            encodeURIComponent(s.name + "\n" + guide.inputs.join("\n"))
+          }
+        >
+          Use this list in your inquiry →
+        </a>
+      </div>
+    </section>
+    <section id="fees" class="decision">
+      <div class="wrap block">
+        <div>
+          <small>Fees & exclusions</small>
+          <h2>How we quote</h2>
+        </div>
+        <div>
+          <h3>Quoted {s.fee}</h3>
+          <p>{guide.extras}</p>
+          <a href="/pricing/" class="text-link">
+            Compare service plans →
+          </a>
+        </div>
+      </div>
+    </section>
+    <Related ids={[guide.next, guide.industry]} title="Explore the next step" />
+    <Questions
+      scope={s.name}
+      faq={[[s.q, s.answer], ...guide.faq]}
+      prompt={
+        "To scope " +
+        s.name.toLowerCase() +
+        ", start with " +
+        guide.inputs[0].toLowerCase() +
+        "."
+      }
+    />
   </div>
 </BaseLayout>

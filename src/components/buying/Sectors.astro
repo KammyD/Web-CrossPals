@@ -1,0 +1,93 @@
+---
+import { industries } from "../../data/procurement";
+import "../../styles/buying.css";
+const priorities = [
+  "textiles-hospitality",
+  "pet-supplies",
+  "home-living",
+  "outdoor-sports",
+  "automotive-parts",
+  "electronics-hardware",
+  "building-materials",
+  "bags-accessories",
+  "industrial-components",
+];
+const ordered = [...industries].sort(
+  (a, b) => priorities.indexOf(a.slug) - priorities.indexOf(b.slug),
+);
+const { filters = false } = Astro.props;
+---
+
+<div data-sectors>
+  {filters && (
+    <div
+      class="sector-filter"
+      hidden
+      role="group"
+      aria-label="Filter industries"
+    >
+      {["All industries", "Consumer goods", "Industrial & technical"].map(
+        (v, i) => (
+          <button type="button" aria-pressed={i === 0} data-kind={i}>
+            {v}
+          </button>
+        ),
+      )}
+    </div>
+  )}
+  <div class="buy-gallery">
+    {ordered.map((s, i) => (
+      <a
+        data-kind={
+          [
+            "automotive-parts",
+            "electronics-hardware",
+            "building-materials",
+            "industrial-components",
+          ].includes(s.slug)
+            ? 2
+            : 1
+        }
+        href={"/industries/" + s.slug + "/"}
+      >
+        <div class="frame">
+          <img
+            loading={filters && i < 3 ? "eager" : "lazy"}
+            src={s.image}
+            alt=""
+            width="504"
+            height="333"
+          />
+        </div>
+        <h3>
+          {s.name}
+          <span>↗</span>
+        </h3>
+        <p>{s.products}</p>
+      </a>
+    ))}
+  </div>
+</div>
+<script>
+  document.querySelectorAll("[data-sectors]").forEach((panel) => {
+    const filters = panel.querySelector<HTMLElement>(".sector-filter");
+    if (!filters) return;
+    filters.hidden = false;
+    const buttons = filters.querySelectorAll("button");
+    buttons.forEach((btn) =>
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) =>
+          b.setAttribute("aria-pressed", String(b === btn)),
+        );
+        panel
+          .querySelectorAll<HTMLAnchorElement>("a[data-kind]")
+          .forEach(
+            (a) =>
+              (a.hidden =
+                btn.dataset.kind !== "0" &&
+                a.dataset.kind !== btn.dataset.kind),
+          );
+      }),
+    );
+  });
+</script>

@@ -1,0 +1,36 @@
+---
+import { services, industries } from "../../data/procurement";
+interface Props {
+  ids: string[];
+  title: string;
+}
+const { ids, title } = Astro.props;
+const links = ids.map((id) => {
+  const s = services.find((x) => x.slug === id);
+  if (s) return { ...s, copy: s.goal, href: "/services/" + id + "/" };
+  const sector = industries.find((x) => x.slug === id);
+  if (!sector) throw new Error("Missing guide " + id);
+  return { ...sector, copy: sector.products, href: "/industries/" + id + "/" };
+});
+---
+
+<section class="wash">
+  <div class="wrap block">
+    <small>Next steps</small>
+    <h2>{title}</h2>
+    <div class="links-grid">
+      {links.map((s) => (
+        <a href={s.href}>
+          <img loading="lazy" width="504" height="333" src={s.image} alt="" />
+          <div>
+            <h3>
+              {s.name}
+              <span>↗</span>
+            </h3>
+            <p>{s.copy}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

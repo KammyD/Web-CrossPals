@@ -1,20 +1,111 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/buying/Hero.astro";
+import Questions from "../components/buying/Questions.astro";
+import Compare from "../components/buying/Compare.astro";
+import Matrix from "../components/buying/Matrix.astro";
 import Offers from "../components/Offers.astro";
 ---
 
 <BaseLayout
-  title="Procurement Pricing & Service Plans"
-  description="Compare fixed task fees, order commissions and monthly procurement support."
+  title="China Sourcing Fees & Procurement Service Plans"
+  description="Compare fixed task fees, order commissions and monthly purchasing support. See what a sourcing quote includes and which costs are paid separately."
 >
-  <div class="cp inner">
-    <section class="wrap pad">
-      <small>CrossPals / pricing</small>
-      <h1>Service plans & pricing</h1>
+  <div class="cp buying">
+    <Hero
+      category="Pricing"
+      title="How sourcing fees work"
+      lead="An inspection at one factory and a buying program across six suppliers need different quotes. Start with the work you need and see what changes the fee."
+      image="/img/procurement/reports.webp"
+      alt="Procurement cost breakdown"
+      cta="Request a written quote"
+      href="/contact/?scope=Service%20fees"
+      jump="#plans"
+      label="Compare plans"
+    />
+    <section class="wrap block" id="plans">
+      <small>Service plans</small>
+      <h2>One task, one order or ongoing support?</h2>
       <Offers type="pricing" />
-      <a class="go" href="/contact/">
-        Get a quote →
-      </a>
     </section>
+    <section class="wash">
+      <div class="wrap block">
+        <small>Cost breakdown</small>
+        <h2>Read a quote line by line</h2>
+        <Matrix
+          title="Who charges for each part of an order"
+          columns={["Cost", "What changes it", "What to confirm in writing"]}
+          rows={[
+            [
+              "Factory price",
+              "Quantity by variant, materials, finish and packing",
+              "Ask the supplier which packaging, labels and delivery point the unit price includes.",
+            ],
+            [
+              "Tooling & samples",
+              "New molds, print plates, prototypes and changes",
+              "Separate setup charges from repeat costs. Confirm who owns each tool and whether sample fees are credited.",
+            ],
+            [
+              "Agent fee",
+              "Number of suppliers, order value, tasks and reporting frequency",
+              "Agree on the fixed fee, monthly scope or percentage. Define the calculation base and any minimum fee.",
+            ],
+            [
+              "On-site work",
+              "Factory locations, inspector days and return visits",
+              "Identify travel costs and agree on who pays for reinspection after rework.",
+            ],
+            [
+              "External services",
+              "Testing, freight, insurance, storage and clearance",
+              "Ask for itemized third-party estimates and note which charges are excluded at destination.",
+            ],
+          ]}
+        />
+      </div>
+    </section>
+    <section class="decision">
+      <div class="wrap block">
+        <div>
+          <small>Payment arrangements</small>
+          <h2>Who pays whom?</h2>
+        </div>
+        <div>
+          <h3>You pay the supplier directly</h3>
+          <p>
+            Your order terms govern deposits and balance payments. CrossPals
+            quotes the agreed service separately. Confirm changes to the scope
+            and any additional expense before authorizing the work.
+          </p>
+          <a class="text-link" href="/services/supplier-verification/">
+            How we check supplier details →
+          </a>
+        </div>
+      </div>
+    </section>
+    <Compare />
+    <Questions
+      title="Questions about fees"
+      scope="Pricing and project scope"
+      faq={[
+        [
+          "Why is there no single published percentage?",
+          "A repeat purchase from one approved factory and a new product with several sample rounds require different work. We specify the rate or fixed fee and the included tasks in the written quote.",
+        ],
+        [
+          "Can I pay for a factory visit alone?",
+          "Yes. Send the location, product, visit objective and preferred dates. We can separate the visit fee from travel and any follow-up work.",
+        ],
+        [
+          "How can I compare two agent quotes?",
+          "Check the fee base, minimum charge and number of included suppliers, revisions and site visits. Compare the same work at the same order value.",
+        ],
+        [
+          "What happens if I add a second product?",
+          "Ask for a revised scope showing which supplier checks and shipping tasks can be shared and which sample or inspection work has to be repeated.",
+        ],
+      ]}
+    />
   </div>
 </BaseLayout>

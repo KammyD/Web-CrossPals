@@ -1,30 +1,129 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { COMPANY } from "../config/site";
+import { COMPANY, EMAIL, PHONE } from "../config/site";
+import Hero from "../components/buying/Hero.astro";
+import Related from "../components/buying/Related.astro";
+import Matrix from "../components/buying/Matrix.astro";
+import Questions from "../components/buying/Questions.astro";
 ---
 
-<BaseLayout title="About CrossPals | Sourcing in Baoding, China">
-  <div class="cp inner">
-    <section class="wrap pad split">
+<BaseLayout
+  title="About CrossPals | Procurement Support in Baoding, China"
+  description="Meet the China sourcing business behind CrossPals. Learn how we coordinate factories in Hebei, document supplier decisions and support overseas buying teams."
+>
+  <div class="cp buying">
+    <Hero
+      category="About"
+      title="Your buying team in Hebei"
+      lead="CrossPals helps importers, wholesalers and brands work with Chinese factories. From Baoding, we follow up on supplier questions, sample changes and production issues on your behalf."
+      image="/img/factory.webp"
+      alt="Production equipment on a factory floor"
+      cta="Discuss your project"
+      href="/contact/"
+      jump="#company"
+      label="Company details"
+    />
+    <section class="wrap block story" id="company">
       <div>
-        <small>About CrossPals</small>
-        <h1>Your buying team in Hebei</h1>
+        <small>Who we are</small>
+        <h2>A local point of contact for overseas buyers</h2>
         <p>
-          CrossPals is the sourcing brand of {COMPANY.nameEn}, based in{" "}
-          {COMPANY.address.en}. We help importers, wholesalers and brands
-          evaluate manufacturers and manage orders in China.
+          CrossPals is the sourcing brand of {COMPANY.nameEn}. We coordinate the
+          work between you and a manufacturer, from the first quotation through
+          shipment handover.
         </p>
-        <h3>How we work</h3>
-        <p>
-          We translate product requirements into measurable checks, compare
-          written quotations and track changes against approved samples. You
-          retain control over supplier selection, payment and shipment release.
+        <p class="fine">
+          We source to your requirements. You select the supplier, approve
+          production and pay the factory directly. We do not hold stock or
+          finance purchases.
         </p>
-        <a class="go" href="/contact/">
-          Discuss your project →
+      </div>
+      <div>
+        <h3>{COMPANY.nameEn}</h3>
+        <p class="fine">{COMPANY.address.en}</p>
+        <a class="rowlink" href={"mailto:" + EMAIL.en}>
+          {EMAIL.en} <span>↗</span>
+        </a>
+        <a class="rowlink" href={PHONE.wa}>
+          WhatsApp · {PHONE.display} <span>↗</span>
         </a>
       </div>
-      <img src="/img/factory.webp" alt="Factory production line" />
     </section>
+    <section class="wash">
+      <div class="wrap block">
+        <small>Working together</small>
+        <h2>What stays in your hands</h2>
+        <Matrix
+          title="Purchasing responsibilities"
+          columns={["Stage", "CrossPals coordinates", "Your team decides"]}
+          rows={[
+            [
+              "Supplier search",
+              "Comparable quotations, identity checks and open questions",
+              "Which supplier to shortlist and whether to commission a site visit.",
+            ],
+            [
+              "Product approval",
+              "Sample versions, factory comments and specification changes",
+              "Which revision to sign off and which changes need another prototype.",
+            ],
+            [
+              "Purchase order",
+              "Schedules, progress checks and delay notices",
+              "Order terms, payment milestones and any change to the promised delivery date.",
+            ],
+            [
+              "Quality & dispatch",
+              "Inspection evidence, corrective actions and freight options",
+              "Whether to rework, reinspect or release the shipment.",
+            ],
+          ]}
+        />
+      </div>
+    </section>
+    <section class="wrap block story">
+      <img
+        loading="lazy"
+        src="/img/inspection.webp"
+        width="900"
+        height="650"
+        alt="Checking electronic components at a workbench"
+      />
+      <div>
+        <small>How we report problems</small>
+        <h2>From a factory observation to a decision</h2>
+        <p>
+          Suppose a supplier replaces a connector because the original part is
+          unavailable. We ask for the revised part number, affected quantity and
+          a test record. Your engineer can then decide whether to accept the
+          change or request another sample.
+        </p>
+        <a class="text-link" href="/services/quality-inspection/#example">
+          Review a sample inspection report →
+        </a>
+      </div>
+    </section>
+    <Related
+      ids={["textiles-hospitality", "bags-accessories", "building-materials"]}
+      title="Explore Hebei sourcing categories"
+    />
+    <Questions
+      title="Working with CrossPals"
+      scope="Working with CrossPals"
+      faq={[
+        [
+          "Are you a manufacturer?",
+          "We act as a sourcing agent. We help you compare factories, agree on requirements and coordinate the work you authorize. Product and factory images illustrate the categories we cover.",
+        ],
+        [
+          "Can we introduce an existing supplier?",
+          "Yes. Tell us which tasks you want to keep in-house and where you need local help. We can start with an audit, a sample review or an inspection.",
+        ],
+        [
+          "How do you handle conflicting supplier information?",
+          "We identify the document or statement in question, request an explanation and record what remains unresolved. You decide whether more evidence is needed before proceeding.",
+        ],
+      ]}
+    />
   </div>
 </BaseLayout>

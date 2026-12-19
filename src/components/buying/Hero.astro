@@ -1,0 +1,72 @@
+---
+import "../../styles/buying.css";
+interface Props {
+  category: string;
+  parent?: string;
+  title: string;
+  lead: string;
+  image: string;
+  alt: string;
+  cta: string;
+  href: string;
+  jump?: string;
+  label?: string;
+  panoramic?: boolean;
+}
+const {
+  category,
+  parent,
+  title,
+  lead,
+  image,
+  alt,
+  cta,
+  href,
+  jump,
+  label,
+  panoramic,
+} = Astro.props;
+---
+
+<section class:list={["buy-hero", { panoramic }]}>
+  <img
+    src={image}
+    alt={alt}
+    width={panoramic ? 1939 : 720}
+    height={panoramic ? 811 : 480}
+    fetchpriority="high"
+  />
+  <div class="wrap">
+    <nav aria-label="Breadcrumb" class="crumb">
+      <a href="/">Home</a>
+      <span>/</span>
+      {parent ? (
+        <>
+          <a href={parent}>{category}</a>
+          <span>/</span>
+          <b>
+            {title.replace(
+              parent === "/industries/" ? / Sourcing in China$/ : / in China$/,
+              "",
+            )}
+          </b>
+        </>
+      ) : (
+        <b>{category}</b>
+      )}
+    </nav>
+    <h1>{title}</h1>
+    <p>{lead}</p>
+    <div class="buy-actions">
+      <a class="go" href={href}>
+        {cta}
+        <span aria-hidden="true">→</span>
+      </a>
+      {jump && (
+        <a class="text-link" href={jump}>
+          {label} <span aria-hidden="true">↓</span>
+        </a>
+      )}
+    </div>
+  </div>
+</section>

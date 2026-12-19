@@ -11,57 +11,5 @@
       "/privacy",
       "/terms"
     ]
-  },
-  "ja": {
-    "prefix": "ja",
-    "pages": [
-      "/",
-      "/blog",
-      "/about",
-      "/services",
-      "/contact",
-      "/case-studies",
-      "/privacy",
-      "/terms"
-    ]
-  },
-  "hi": {
-    "prefix": "hi",
-    "pages": [
-      "/about",
-      "/blog",
-      "/case-studies",
-      "/contact",
-      "/",
-      "/privacy",
-      "/services",
-      "/terms"
-    ]
-  },
-  "ko": {
-    "prefix": "ko",
-    "pages": [
-      "/about",
-      "/blog",
-      "/case-studies",
-      "/contact",
-      "/",
-      "/privacy",
-      "/services",
-      "/terms"
-    ]
-  },
-  "ar": {
-    "prefix": "ar",
-    "pages": [
-      "/about",
-      "/blog",
-      "/case-studies",
-      "/contact",
-      "/",
-      "/privacy",
-      "/services",
-      "/terms"
-    ]
   }
 }

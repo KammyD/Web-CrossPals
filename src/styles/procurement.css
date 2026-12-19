@@ -210,8 +210,7 @@ html[lang="en"] #hdr .hdr__nav {
   grid-template-columns: repeat(4, 1fr);
 }
 .cp article {
-  border-top: 2px solid #92b79e;
-  padding-top: 22px;
+  min-width: 0;
 }
 .cp article h3 {
   min-height: 2.2em;
@@ -392,5 +391,90 @@ html[lang="en"] #hdr .hdr__nav {
     flex-direction: column;
     text-align: center;
     max-width: 30%;
+  }
+}
+
+/* Photography for the procurement catalogue and landing page */
+.cp article > img,
+.cp .buyers img {
+  display: block;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.cp article > img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.55;
+  margin-bottom: 22px;
+}
+.cp .buyers img {
+  flex: none;
+  width: clamp(44px, 4vw, 60px);
+  height: auto;
+  aspect-ratio: 1;
+}
+.cp .buyers .wrap > div {
+  padding-left: 1.25vw;
+  gap: 10px;
+}
+.cp .split img.feature-photo {
+  display: block;
+  height: auto;
+  aspect-ratio: 1.95;
+  margin: 0 0 22px;
+  border-radius: 12px;
+}
+.cp article {
+  display: flex;
+  flex-direction: column;
+}
+.cp article .rowlink:first-of-type {
+  margin-top: auto;
+}
+@media (min-width: 1021px) and (max-width: 1190px) {
+  .cp .buyers .wrap {
+    width: 96%;
+    gap: 8px;
+  }
+  .cp .buyers p {
+    font-size: 12px;
+  }
+  .cp .buyers small {
+    font-size: 10px;
+  }
+}
+@media (max-width: 760px) {
+  .cp .buyers img {
+    width: 100%;
+    aspect-ratio: 1.9;
+    margin-bottom: 8px;
+  }
+  .cp .buyers .wrap > div {
+    padding: 0;
+  }
+  .cp .four article {
+    display: grid;
+    grid-template-columns: 32% 1fr;
+    column-gap: 16px;
+    align-content: start;
+  }
+  .cp .four article img {
+    grid-row: 1/6;
+    aspect-ratio: 4/3;
+    margin: 0;
+  }
+  .cp .four article > :not(img) {
+    grid-column: 2;
+  }
+  .cp .four article h3 {
+    font-size: 21px;
+    margin: 8px 0 12px;
+  }
+  .cp .four article .rowlink {
+    padding: 10px 0;
+    font-size: 14px;
+  }
+  .cp .four article p {
+    font-size: 15px;
   }
 }

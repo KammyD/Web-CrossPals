@@ -1,0 +1,109 @@
+---
+import { services, industries } from "../../data/procurement";
+import { guides } from "../../data/industry-guides";
+import { serviceGuides } from "../../data/service-guides";
+---
+
+<section class="wash" id="library">
+  <div class="wrap block">
+    <small>Download library</small>
+    <h2>Reports and buying checklists</h2>
+    <p class="intro">
+      Open a topic to review the example or download its CSV file here. Figures
+      are illustrative. Each industry checklist includes a blank column for your
+      own requirements.
+    </p>
+    <div class="library-columns">
+      <div>
+        <h3>Service reports</h3>
+        {services.map((s) => (
+          <div class="file-entry">
+            <a class="rowlink" href={"/services/" + s.slug + "/#example"}>
+              <div>
+                {s.name}
+                <p>{serviceGuides[s.slug].example}</p>
+              </div>
+              <span>↗</span>
+            </a>
+            <a
+              class="csv-link"
+              href={"/downloads/" + s.slug + "-example.csv"}
+              download
+              aria-label={"Download " + s.name + " report in CSV format"}
+            >
+              CSV ↓
+            </a>
+          </div>
+        ))}
+      </div>
+      <div>
+        <h3>Industry checklists</h3>
+        {industries.map((s) => (
+          <div class="file-entry">
+            <a class="rowlink" href={"/industries/" + s.slug + "/#checklist"}>
+              <div>
+                {s.name}
+                <p>{guides[s.slug].example}</p>
+              </div>
+              <span>↗</span>
+            </a>
+            <a
+              class="csv-link"
+              href={"/downloads/" + s.slug + "-checklist.csv"}
+              download
+              aria-label={"Download " + s.name + " checklist in CSV format"}
+            >
+              CSV ↓
+            </a>
+          </div>
+        ))}
+        <a href="/services/#compare" class="go">
+          Compare two supplier quotes →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .library-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(36px, 6vw, 90px);
+  }
+  .library-columns .rowlink p {
+    font-weight: 400;
+    font-size: 15px;
+  }
+  .library-columns .rowlink {
+    font-size: 18px;
+    border: 0;
+  }
+  .file-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .csv-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 10px;
+    font-size: 14px;
+    color: var(--leaf);
+    font-weight: 600;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+  .csv-link:hover {
+    background: var(--deep);
+    color: white;
+  }
+  @media (max-width: 740px) {
+    .library-columns {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

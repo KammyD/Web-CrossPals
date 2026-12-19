@@ -1,0 +1,57 @@
+---
+import type { Matrix } from "../../data/industry-guides";
+interface Props {
+  columns: string[];
+  rows: Matrix;
+  title: string;
+  file?: string;
+  blank?: boolean;
+}
+const { columns, rows, title, file, blank } = Astro.props;
+---
+
+<div class="matrix">
+  <table aria-label={title}>
+    <thead>
+      <tr>
+        {columns.map((c) => (
+          <th scope="col">{c}</th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map(([key, ...cells]) => (
+        <tr>
+          <th scope="row">{key}</th>
+          {cells.map((v, i) => (
+            <td data-label={columns[i + 1]}>{v}</td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  {file && (
+    <div class="file-line">
+      <span>
+        Illustrative example ·{" "}
+        {blank
+          ? "Add your own requirements in the last column."
+          : "Fictional data for review."}
+      </span>
+      <a download={file + ".csv"} href={"/downloads/" + file + ".csv"}>
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+        </svg>
+        Download {blank ? "checklist" : "example"} (CSV)
+      </a>
+    </div>
+  )}
+</div>

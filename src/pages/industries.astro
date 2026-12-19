@@ -1,20 +1,103 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Offers from "../components/Offers.astro";
+import Sectors from "../components/buying/Sectors.astro";
+import Questions from "../components/buying/Questions.astro";
+import Matrix from "../components/buying/Matrix.astro";
 ---
 
 <BaseLayout
-  title="Industries We Serve"
-  description="Compare sourcing requirements and inspection priorities for nine product categories in China."
+  title="Industries We Serve | China Sourcing by Product Category"
+  description="Explore nine China sourcing guides with product specifications, factory checks and downloadable buyer checklists for textiles, home goods, hardware and more."
 >
-  <div class="cp inner">
-    <section class="wrap pad">
-      <small>CrossPals / industries</small>
-      <h1>Industries we serve</h1>
-      <Offers type="industries" />
-      <a class="go" href="/contact/">
-        Get a quote →
-      </a>
+  <div class="cp buying">
+    <section class="wrap block sector-index">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <b>Industries</b>
+      </nav>
+      <div class="stage-head">
+        <h1>What are you sourcing?</h1>
+        <p>
+          Choose a product category to see what to put in your brief, what to
+          ask a factory and how to check a shipment.
+        </p>
+      </div>
+      <Sectors filters />
     </section>
+    <section class="wash">
+      <div class="wrap block">
+        <small>Supplier search in Hebei</small>
+        <h2>Where to start a factory search</h2>
+        <p class="intro">
+          A manufacturing cluster gives you a starting point. Before
+          shortlisting any factory, check which operations it performs and ask
+          for evidence from a comparable production run.
+        </p>
+        <Matrix
+          title="Hebei supplier search"
+          columns={["Area", "Product focus", "First question for a supplier"]}
+          rows={[
+            [
+              "Gaoyang",
+              "Towels and hotel textiles",
+              "Can you provide the finished dimensions and weight of a sample before and after a wash trial?",
+            ],
+            [
+              "Baigou",
+              "Bags and travel accessories",
+              "Which cutting, sewing and logo operations happen at this address?",
+            ],
+            [
+              "Anping",
+              "Woven and welded wire mesh",
+              "How do you measure wire diameter and clear opening, and when is the coating applied?",
+            ],
+          ]}
+        />
+        <a class="text-link" href="/services/factory-audit/">
+          Explore factory audits →
+        </a>
+      </div>
+    </section>
+    <section class="wrap block story">
+      <img
+        src="/img/procurement/home-hero.webp"
+        width="1152"
+        height="768"
+        alt="Buyer reviewing the base of a ceramic bowl"
+        loading="lazy"
+      />
+      <div>
+        <small>Inside a sourcing brief</small>
+        <h2>What makes a bowl set ready for retail?</h2>
+        <p>
+          Agree on the glaze range and how high four pieces can stack. Then pack
+          the actual set in its retail box and check that the rims cannot touch
+          in transit.
+        </p>
+        <a class="text-link" href="/industries/home-living/#checklist">
+          View the bowl set checklist →
+        </a>
+      </div>
+    </section>
+    <Questions
+      scope="Industry sourcing"
+      title="Planning a product search"
+      faq={[
+        [
+          "Can I start with a photo instead of a full specification?",
+          "Yes. Include approximate dimensions, intended use, quantity and destination. We will identify what a supplier needs to confirm before quoting.",
+        ],
+        [
+          "What if my product spans two categories?",
+          "Start with the component that determines fit or performance. For example, define the enclosure around the board before quoting the gift box.",
+        ],
+        [
+          "Do you own the factories shown here?",
+          "CrossPals acts as a purchasing agent. The images illustrate product types and production processes. We identify and assess potential suppliers for your particular order.",
+        ],
+      ]}
+    />
   </div>
 </BaseLayout>

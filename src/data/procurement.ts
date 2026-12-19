@@ -7,6 +7,7 @@ export const groups = [
 // Each row pairs a buyer decision with its scope, document, fee basis and FAQ.
 export const services = [
   [
+    "procurement/supplier",
     "Product Sourcing",
     "Compare suppliers for a new product",
     "Define materials, quantity and destination",
@@ -18,6 +19,7 @@ export const services = [
     "Yes. Flag the features you need to keep and any changes you want.",
   ],
   [
+    "case-supplier-verify",
     "Supplier Verification",
     "Check a supplier before paying a deposit",
     "Collect the registered company name and license",
@@ -29,6 +31,7 @@ export const services = [
     "Document checks are remote. Request an audit for an on-site review.",
   ],
   [
+    "factory",
     "Factory Audit",
     "Check whether a factory can make your order",
     "Agree on the production processes to inspect",
@@ -40,6 +43,7 @@ export const services = [
     "We can ask which steps leave the site and request supporting records.",
   ],
   [
+    "g-unboxing",
     "Sample Management",
     "Set an approval standard before production",
     "Specify variants and sample quantities",
@@ -51,6 +55,7 @@ export const services = [
     "Samples and courier charges are quoted separately for your approval.",
   ],
   [
+    "procurement/production",
     "OEM & ODM Customization",
     "Turn a design into a production brief",
     "Review drawings, dimensions and tolerances",
@@ -62,6 +67,7 @@ export const services = [
     "Yes. Specify the changes so the factory can separate new tooling from standard parts.",
   ],
   [
+    "procurement/development",
     "Private Label & Packaging",
     "Keep branding consistent across batches",
     "Confirm artwork files and print specifications",
@@ -73,6 +79,7 @@ export const services = [
     "Share vector artwork, color references and any retailer labeling guide.",
   ],
   [
+    "payment",
     "Price Negotiation",
     "Understand what each offer includes",
     "Align quantities and delivery terms",
@@ -84,6 +91,7 @@ export const services = [
     "Yes. Include the latest quote and your target terms.",
   ],
   [
+    "reorder",
     "Order Management",
     "Spot delays before the shipping date",
     "Map order milestones and owners",
@@ -95,6 +103,7 @@ export const services = [
     "We agree on a reporting schedule and which events require an immediate update.",
   ],
   [
+    "procurement/quality",
     "Quality Inspection",
     "Decide whether a batch is ready to ship",
     "Agree on a checklist, sampling plan and defect limits",
@@ -106,6 +115,7 @@ export const services = [
     "Yes. Agree on the inspection level, defect classes and acceptance limits before the visit.",
   ],
   [
+    "procurement/loading",
     "Cargo Consolidation",
     "Combine orders from several suppliers",
     "Collect carton dimensions and ready dates",
@@ -117,6 +127,7 @@ export const services = [
     "We coordinate handover with your logistics provider. Storage is arranged separately.",
   ],
   [
+    "procurement/shipment",
     "Shipping Coordination",
     "Compare routes and delivery costs",
     "Confirm destination and trade terms",
@@ -128,6 +139,7 @@ export const services = [
     "Yes. Share their booking contact and receiving instructions.",
   ],
   [
+    "procurement/office",
     "Dedicated Purchasing Agent",
     "Manage repeat orders across suppliers",
     "Define responsibilities and approval limits",
@@ -138,8 +150,9 @@ export const services = [
     "Who approves orders?",
     "Your team retains approval over supplier selection, commitments and payment.",
   ],
-].map(([name, goal, a, b, c, output, fee, q, answer]) => ({
+].map(([photo, name, goal, a, b, c, output, fee, q, answer]) => ({
   name,
+  image: "/img/" + photo + ".webp",
   slug: name.toLowerCase().replace(/[^a-z]+/g, "-"),
   goal,
   steps: [a, b, c],
@@ -150,64 +163,74 @@ export const services = [
 }));
 export const industries = [
   [
+    "procurement/textiles",
     "Textiles & Hospitality",
     "Hotel towels, bathrobes and bed linen",
     "Fiber blend, GSM, finished size and wash shrinkage",
     "Compare washed samples from Gaoyang and check absorbency, stitching and shade consistency.",
   ],
   [
+    "procurement/bags",
     "Bags & Accessories",
     "Travel cases, backpacks and promotional bags",
     "Shell material, load rating, hardware and logo placement",
     "Review Baigou samples for seam strength, zipper travel and handle durability.",
   ],
   [
+    "procurement/mesh",
     "Building Materials",
     "Wire mesh, fencing and metal fittings",
     "Wire diameter, aperture, coating and roll size",
     "Compare Anping mesh quotes by actual gauge and coating weight.",
   ],
   [
+    "procurement/auto",
     "Automotive Parts",
     "Replacement components, brackets and trim",
     "Part reference, drawing revision, vehicle model and fit",
     "Confirm critical dimensions and request material records before sample approval.",
   ],
   [
+    "procurement/electronics",
     "Electronics & Hardware",
     "Enclosures, cable assemblies and connected devices",
     "Connector pinout, operating voltage, test method and destination",
     "Agree on functional tests and verify the model numbers covered by supplier documents.",
   ],
   [
+    "procurement/machining",
     "Industrial Components",
     "Machined parts, fasteners and assemblies",
     "CAD drawing, material grade, tolerance and finish",
     "Identify critical dimensions and request first-article measurements.",
   ],
   [
+    "procurement/pets",
     "Pet Supplies",
     "Collars, harnesses and pet beds",
     "Size range, webbing width, buckle material and care instructions",
     "Check fastening strength and compare dimensions across sizes.",
   ],
   [
+    "procurement/home",
     "Home & Living",
     "Kitchenware, storage and home accessories",
     "Material, finish, intended use and carton limits",
     "Review surface defects, nesting and protection against transit damage.",
   ],
   [
+    "procurement/outdoor",
     "Outdoor & Sports",
     "Camping accessories, packs and training gear",
     "Load conditions, fabric, hardware and weather exposure",
     "Define field-use tests and compare packed weight and dimensions.",
   ],
-].map(([name, products, spec, check]) => ({
+].map(([photo, name, products, spec, check]) => ({
   name,
   products,
   spec,
   check,
+  image: "/img/" + photo + ".webp",
   slug: name.toLowerCase().replace(/[^a-z]+/g, "-"),
 }));
 export const plans = [

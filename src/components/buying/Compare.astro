@@ -1,0 +1,118 @@
+---
+const prices = [
+  ["Unit price", 4.8, 5.2],
+  ["Tooling & setup", 350, 0],
+  ["Packing per unit", 0, 0],
+] as const;
+---
+
+<section class="wash" id="compare">
+  <div class="wrap block compare">
+    <div>
+      <small>Quote comparison</small>
+      <h2>Which quote costs less?</h2>
+      <p>
+        A lower unit price can hide a tooling charge. Try 500 units, then 1,000.
+        Supplier A spreads the same fixture cost across a larger order.
+      </p>
+      <p class="note">
+        Example in USD. Both offers assume the same specification and handover
+        point. Freight, taxes and service fees are excluded.
+      </p>
+      <a href="/services/price-negotiation/" class="text-link">
+        How we negotiate terms →
+      </a>
+    </div>
+    <form class="quote-calc">
+      <div class="calc-heading">
+        <label for="units">Order quantity</label>
+        <input
+          id="units"
+          type="number"
+          value="500"
+          required
+          min="1"
+          max="100000000"
+          step="1"
+        />
+      </div>
+      <div class="calc-row">
+        <strong>USD</strong>
+        <strong>Supplier A</strong>
+        <strong>Supplier B</strong>
+      </div>
+      {prices.map(([label, ...values], i) => (
+        <div class="calc-row">
+          <span>{label}</span>
+          {values.map((v, k) => (
+            <input
+              aria-label={"Supplier " + (k ? "B" : "A") + " " + label}
+              type="number"
+              required
+              min="0"
+              max="100000000"
+              step="0.01"
+              value={v.toFixed(2)}
+              data-rate={i}
+            />
+          ))}
+        </div>
+      ))}
+      <div class="calc-row totals">
+        <strong>Order total</strong>
+        <output>$2,750</output>
+        <output>$2,600</output>
+      </div>
+      <div class="calc-summary">
+        <b role="status">Supplier B costs $150 less.</b>
+        <button type="reset">Reset</button>
+      </div>
+      <noscript>
+        These figures show a 500-unit example. Enable JavaScript to recalculate.
+      </noscript>
+    </form>
+  </div>
+</section>
+<script>
+  document.querySelectorAll<HTMLFormElement>(".quote-calc").forEach((form) => {
+    form.addEventListener("submit", (event) => event.preventDefault());
+    const inputs = Array.from(form.querySelectorAll("input"));
+    const outputs = form.querySelectorAll("output");
+    const status = form.querySelector("[role=status]")!;
+    const money = (cents: number) =>
+      new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+        minimumFractionDigits: cents % 100 ? 2 : 0,
+      }).format(cents / 100);
+    const update = () => {
+      if (inputs.some((input) => !input.validity.valid)) {
+        outputs.forEach((o) => (o.value = "—"));
+        status.textContent = "Enter a whole quantity and nonnegative prices.";
+        return;
+      }
+      const [qty, ...v] = inputs.map((i) => i.valueAsNumber);
+      const cents = v.map((n) => Math.round(n * 100));
+      const totals = [0, 1].map(
+        (k) => qty * (cents[k] + cents[k + 4]) + cents[k + 2],
+      );
+      if (totals.some((t) => !Number.isSafeInteger(t))) {
+        outputs.forEach((o) => (o.value = "—"));
+        status.textContent = "Please use a smaller quantity or price.";
+        return;
+      }
+      outputs.forEach((o, k) => (o.value = money(totals[k])));
+      const diff = totals[0] - totals[1];
+      status.textContent = diff
+        ? "Supplier " +
+          (diff > 0 ? "B" : "A") +
+          " costs " +
+          money(Math.abs(diff)) +
+          " less."
+        : "Both offers have the same total.";
+    };
+    form.addEventListener("input", update);
+    form.addEventListener("reset", () => setTimeout(update, 0));
+    update();
+  });
+</script>

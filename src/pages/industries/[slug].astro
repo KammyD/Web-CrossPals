@@ -1,38 +1,151 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { industries } from "../../data/procurement";
+import { guides } from "../../data/industry-guides";
+import Hero from "../../components/buying/Hero.astro";
+import Matrix from "../../components/buying/Matrix.astro";
+import Related from "../../components/buying/Related.astro";
+import Questions from "../../components/buying/Questions.astro";
 export function getStaticPaths() {
   return industries.map((s) => ({ params: { slug: s.slug }, props: { s } }));
 }
 const { s } = Astro.props;
+const guide = guides[s.slug];
 const title = s.name + " Sourcing in China";
+const scope = s.name + " — " + s.spec;
+const home = s.slug === "home-living";
+const processImage = s.image.replace(".webp", "-check.webp");
+const workbench: Record<string, string> = {
+  "textiles-hospitality": "procurement/brief",
+  "bags-accessories": "procurement/supplier",
+  "building-materials": "factory",
+  "automotive-parts": "procurement/quality",
+  "industrial-components": "procurement/quality",
+  "electronics-hardware": "inspection",
+  "pet-supplies": "case-pet-fba",
+  "outdoor-sports": "procurement/brief",
+};
 ---
 
-<BaseLayout title={title} description={s.products + ". " + s.check}>
-  <div class="cp inner">
-    <section class="wrap pad split">
-      <div>
-        <small>
-          <a href="/industries/">← All industries</a>
-        </small>
-        <h1>{title}</h1>
-        <p>{s.products}.</p>
-        <a class="go" href={"/contact/?scope=" + encodeURIComponent(s.name)}>
-          Request a quote →
-        </a>
+<BaseLayout
+  title={title}
+  description={
+    s.products + ". " + s.check + " Download a sample buyer checklist."
+  }
+>
+  <div class="cp buying">
+    <Hero
+      category="Industries"
+      parent="/industries/"
+      title={title}
+      lead={guide.lead}
+      image={home ? "/img/procurement/home-hero.webp" : s.image}
+      alt={s.products}
+      cta="Discuss your product"
+      href={"/contact/?scope=" + encodeURIComponent(scope)}
+      jump="#checklist"
+      label="View sample checklist"
+    />
+    <nav class="section-nav" aria-label="Industry guide">
+      <div class="wrap">
+        <a href="#products">Product range</a>
+        <a href="#checklist">Sample buying brief</a>
+        <a href="#quality">Quality checks</a>
+        <a href="#costs">Cost drivers</a>
+        <a href="#faq">FAQ</a>
       </div>
+    </nav>
+    <section class="wrap block" id="products">
+      <small>Product range</small>
+      <h2>What to specify by product</h2>
+      <div class="family-layout">
+        <img
+          src={home ? s.image : processImage}
+          width="504"
+          height="333"
+          alt={home ? s.products : "Production detail for " + s.name}
+          loading="lazy"
+        />
+        <div>
+          {guide.families.map(([name, types, detail]) => (
+            <div class="family">
+              <h3>{name}</h3>
+              <b>{types}</b>
+              <p>{detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="wash" id="checklist">
+      <div class="wrap block">
+        <small>Sample buying brief</small>
+        <h2>{guide.example}</h2>
+        <p class="intro">
+          Use these example requirements to compare factory responses. Download
+          the checklist and replace the sample values with your own before
+          requesting quotes.
+        </p>
+        <Matrix
+          title={"Sample brief — " + guide.example}
+          columns={["Checkpoint", "Example requirement", "How to verify it"]}
+          rows={guide.checklist}
+          file={s.slug + "-checklist"}
+          blank
+        />
+      </div>
+    </section>
+    <section class="wrap block story" id="quality">
+      <img
+        src={home ? processImage : "/img/" + workbench[s.slug] + ".webp"}
+        alt=""
+        width="504"
+        height="333"
+        loading="lazy"
+      />
       <div>
-        <h3>Include in your brief</h3>
-        <p>{s.spec}.</p>
-        <h3>Suggested quality checks</h3>
-        <p>{s.check}</p>
-        <a class="rowlink" href="/services/product-sourcing/">
-          Product sourcing →
-        </a>
-        <a class="rowlink" href="/services/quality-inspection/">
-          Quality inspection →
+        <small>Quality checks</small>
+        <h2>{guide.risk}</h2>
+        <p>{guide.decision}</p>
+        <a href="/services/quality-inspection/#example" class="text-link">
+          See a sample inspection report →
         </a>
       </div>
     </section>
+    <section class="decision" id="costs">
+      <div class="wrap block">
+        <div>
+          <small>Comparing offers</small>
+          <h2>What changes the price?</h2>
+          <p>{guide.cost}</p>
+          <a class="text-link" href="/services/#compare">
+            Compare two quotes →
+          </a>
+        </div>
+        <div class="request-list">
+          <h3>Send with your inquiry</h3>
+          <ul>
+            <li>{s.spec}</li>
+            <li>Trial quantity and expected repeat volume by variant</li>
+            <li>Destination, delivery window and preferred packing</li>
+          </ul>
+          <a class="go" href={"/contact/?scope=" + encodeURIComponent(scope)}>
+            Start your brief →
+          </a>
+        </div>
+      </div>
+    </section>
+    <Related ids={guide.related} title="Services for this purchase" />
+    <Questions
+      scope={scope}
+      faq={guide.faq}
+      prompt={
+        "For " +
+        s.name.toLowerCase() +
+        ", start with your target quantity and a product reference. Include these details where possible — " +
+        s.spec.toLowerCase() +
+        "."
+      }
+    />
   </div>
 </BaseLayout>

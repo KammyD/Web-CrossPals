@@ -1,5 +1,6 @@
 ---
-import { groups, services, industries, plans } from "../data/procurement";
+import Sectors from "./buying/Sectors.astro";
+import { groups, services, plans } from "../data/procurement";
 const { type } = Astro.props;
 ---
 
@@ -7,6 +8,17 @@ const { type } = Astro.props;
   <div class="cp-grid four">
     {groups.map((group, i) => (
       <article>
+        <img
+          src={
+            "/img/procurement/" +
+            ["supplier", "development", "quality", "loading"][i] +
+            ".webp"
+          }
+          loading="lazy"
+          alt=""
+          width="504"
+          height="333"
+        />
         <small>0{i + 1}</small>
         <h3>{group}</h3>
         {services.slice(i * 3, i * 3 + 3).map((s) => (
@@ -19,21 +31,23 @@ const { type } = Astro.props;
     ))}
   </div>
 )}
-{type === "industries" && (
-  <div class="cp-grid">
-    {industries.map((s) => (
-      <a class="rowlink" href={"/industries/" + s.slug + "/"}>
-        {s.name}
-        <span>↗</span>
-      </a>
-    ))}
-  </div>
-)}
+{type === "industries" && <Sectors />}
 {type === "pricing" && (
   <>
     <div class="cp-grid">
-      {plans.map(([title, fee, body]) => (
+      {plans.map(([title, fee, body], i) => (
         <article>
+          <img
+            loading="lazy"
+            alt=""
+            width="504"
+            height="333"
+            src={
+              "/img/" +
+              ["case-kitchen-qc", "g-packing", "procurement/office"][i] +
+              ".webp"
+            }
+          />
           <small>{fee}</small>
           <h3>{title}</h3>
           <p>{body}</p>

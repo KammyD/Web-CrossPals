@@ -1,13 +1,15 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
+import Hero from '../../components/buying/Hero.astro';
+import Library from '../../components/buying/Library.astro';
 import ImgPlaceholder from '../../components/ImgPlaceholder.astro';
 import { getCollection } from 'astro:content';
-import { defaultLang, entriesForLang, baseSlug, contentLink, fmtDate } from '../../i18n/utils';
+import { defaultLang, entriesForLang, contentLink, fmtDate } from '../../i18n/utils';
 import siteConfig from '../../../site.config.json';
 
 /* 本页语言 —— 脚手架复制出 /<prefix>/blog/index.astro 时会改成 `const PAGE_LANG = '<语言码>';` */
-const PAGE_LANG = defaultLang;
+const PAGE_LANG = defaultLang;
+
 /* 订阅表单直投统计收集端点（与 SiteAnalytics 同源配置，site.config.json 唯一事实源） */
 const nlCfg = (siteConfig as { analytics?: { enabled?: boolean; collectorOrigin?: string } }).analytics;
 const nlEndpoint = nlCfg?.enabled === true && nlCfg.collectorOrigin
@@ -32,20 +34,20 @@ const featured = all.find(p => p.data.featured) ?? all[0] ?? null;
 const rest = featured ? all.filter(p => p.slug !== featured.slug) : [];
 /* 「全部」用 '*' 作哨兵值 —— 不能拿可译文案当筛选键，否则译文一改前端筛选就整体失效 */
 const ALL_CAT = '*';
-const cats = [ALL_CAT, ...Array.from(new Set(all.map(p => p.data.category)))];
+const cats = [ALL_CAT, ...Array.from(new Set(rest.map(p => p.data.category)))];
 
 const fmtLong  = (d: string) => fmtDate(PAGE_LANG, d, 'long');
 const fmtShort = (d: string) => fmtDate(PAGE_LANG, d, 'short');
 ---
-<BaseLayout title="Amazon Sellers' Guide: Sourcing & FBA Prep from China" description="Practical guides for Amazon and Shopify sellers sourcing and importing from China." ogImage="/covers/amazon-sellers-guide-social.jpg">
-
-  <PageHero overline="Resources" title="For Amazon<br /><em style='font-style:italic;color:var(--avo-300)'>Sellers</em>" subtitle="Sourcing, inspection and FBA prep guides — written for Amazon and Shopify sellers, not general importers." />
-
-  <section class="section">
-    <div class="container">
-
+<BaseLayout title="China Sourcing Guides, Report Samples & Buyer Checklists" description="Browse China sourcing guides, compare supplier quotes and download examples of supplier reviews, factory checks and industry buying briefs.">
+ <div class="cp buying">
+  <Hero category="Resources" title="Sourcing guides and buyer tools" lead="Prepare a supplier brief, read an inspection report or compare the cost of two factory offers. Start with a guide or open a worked example." image="/img/blog-safety.webp" alt="Reviewing purchasing documents" cta="Browse examples" href="#library" jump="#guides" label="Read the guides"/>
+  <section class="wrap block" id="guides">
+    <div>
+      <small>Field guides</small>
+      <h2>Buying from China</h2>
       <!-- Featured with large cover image -->
-      {featured && (<a href={contentLink(PAGE_LANG, 'blog', featured.slug)} class="featured reveal">
+      {featured && (<a href={contentLink(PAGE_LANG, 'blog', featured.slug)} class="featured">
         <div class="featured__img">
           <ImgPlaceholder src={featured.data.cover} width={1000} height={750} ratio="4/3" priority alt={featured.data.title} />
         </div>
@@ -65,20 +67,20 @@ const fmtShort = (d: string) => fmtDate(PAGE_LANG, d, 'short');
       </a>)}
 
       <!-- Filter -->
-      <div class="cat-bar" id="catBar">
+      <div class="cat-bar" id="catBar" role="group" aria-label="Filter articles">
         {cats.map(c => (
-          <button class:list={['cat-btn', { 'cat-btn--on': c === ALL_CAT }]} data-cat={c}>{c === ALL_CAT ? 'All' : c}</button>
+          <button class:list={['cat-btn', { 'cat-btn--on': c === ALL_CAT }]} data-cat={c} aria-pressed={c===ALL_CAT}>{c === ALL_CAT ? 'All' : c}</button>
         ))}
       </div>
 
       <!-- Post grid with cover images -->
       <div class="posts" id="postsGrid">
-        {rest.map((post, i) => (
-          <a href={contentLink(PAGE_LANG, 'blog', post.slug)} class:list={['pcard reveal', `reveal-delay-${i % 3}`]} data-cat={post.data.category}>
+        {rest.map(post => (
+          <a href={contentLink(PAGE_LANG, 'blog', post.slug)} class="pcard" data-cat={post.data.category}>
             <ImgPlaceholder src={post.data.cover} width={640} height={360} ratio="16/9" alt={post.data.title} />
             <div class="pcard__body">
               <span class="pcard__cat">{post.data.category}</span>
-              <h4>{post.data.title}</h4>
+              <h3>{post.data.title}</h3>
               <p>{post.data.description}</p>
               <div class="pcard__foot">
                 <time>{fmtShort(post.data.date)}</time>
@@ -91,28 +93,30 @@ const fmtShort = (d: string) => fmtDate(PAGE_LANG, d, 'short');
     </div>
   </section>
 
+  <Library/>
   <!-- Newsletter -->
-  <section class="section bg-parchment">
+  <section class="section">
     <div class="container nl-wrap">
-      <div class="reveal">
+      <div class="nl-copy">
         <p class="overline">Stay Updated</p>
         <h2>Sourcing tips<br /><em>in your inbox</em></h2>
-        <p>Guides, supplier lists, and import tricks — once or twice a month.</p>
+        <p>Get updates on supplier checks, inspection and shipping.</p>
       </div>
-      <form class="nl-form reveal reveal-delay-2" data-endpoint={nlEndpoint || undefined} data-sent={nlText.sent} data-error={nlText.error}>
+      <form class="nl-form" data-endpoint={nlEndpoint || undefined} data-sent={nlText.sent} data-error={nlText.error}>
         <input type="text" name="website" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="nl-hp" />
-        <input type="email" placeholder="your@email.com" required />
+        <input type="email" aria-label="Newsletter email" placeholder="your@email.com" required />
         <button type="submit" class="btn btn-primary">Subscribe</button>
         <p class="nl-status" hidden></p>
       </form>
     </div>
   </section>
+ </div>
 </BaseLayout>
 
 <script>
   document.querySelectorAll<HTMLButtonElement>('.cat-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('cat-btn--on'));
+      document.querySelectorAll('.cat-btn').forEach(b => {b.classList.remove('cat-btn--on'); b.setAttribute('aria-pressed',String(b===btn));});
       btn.classList.add('cat-btn--on');
       const cat = btn.dataset.cat!;
       // '*' = 「全部」哨兵值（服务端 ALL_CAT 的值；客户端脚本取不到那个常量，故写死同一个字面量）
@@ -134,7 +138,7 @@ const fmtShort = (d: string) => fmtDate(PAGE_LANG, d, 'short');
     };
     form.addEventListener('submit', event => {
       event.preventDefault();
-      if (!endpoint || !btn) return;
+      if (!endpoint || !btn) { show('Subscriptions are currently unavailable.', false); return; }
       const hp = form.querySelector<HTMLInputElement>('.nl-hp');
       if (hp && hp.value) { show(form.dataset.sent || 'Subscribed', true); btn.disabled = true; return; }
       const email = form.querySelector<HTMLInputElement>('input[type="email"]');
@@ -185,8 +189,8 @@ const fmtShort = (d: string) => fmtDate(PAGE_LANG, d, 'short');
   .pcard :global(.img-ph__wrap){border-radius:0;}
   .pcard__body{padding:var(--s4) var(--s5) var(--s5);display:flex;flex-direction:column;gap:var(--s2);flex:1;}
   .pcard__cat{font-family:var(--font-mono);font-size:10px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--avo-600);}
-  .pcard h4{font-size:16px;line-height:1.32;transition:color var(--t-fast);}
-  .pcard:hover h4{color:var(--seal);}
+  .pcard h3{font-size:16px;line-height:1.32;transition:color var(--t-fast);}
+  .pcard:hover h3{color:var(--seal);}
   .pcard>p,.pcard__body>p{font-size:13px;color:var(--text-body);line-height:1.62;flex:1;}
   .pcard__foot{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--warm-400);font-family:var(--font-mono);padding-top:var(--s3);border-top:1px solid var(--warm-200);margin-top:auto;}
   /* Newsletter */
@@ -201,4 +205,19 @@ const fmtShort = (d: string) => fmtDate(PAGE_LANG, d, 'short');
   .nl-status{flex-basis:100%;font-size:12px;font-family:var(--font-mono);letter-spacing:.02em;}
   .nl-status[data-ok="1"]{color:var(--avo-600);}
   .nl-status[data-ok="0"]{color:#b3261e;}
+  .buying .featured,.buying .pcard{border-radius:var(--corner);border-color:var(--line)}
+  .buying .featured h2 {font-size:clamp(23px,2.2vw,32px)}
+  .buying .pcard h3{font-size:21px}
+  .buying .pcard p,.buying .featured p{font-size:15px}
+  .buying .pcard__foot,.buying .featured__meta{color:var(--dim);flex-wrap:wrap}
+  .buying .featured__read,.buying .pcard:hover h3{color:var(--leaf)}
+  .buying .cat-btn{border-radius:6px;border-color:var(--line);font-size:14px;min-height:44px}
+  .buying .cat-btn--on,.buying .cat-btn:hover,.buying .nl-form button{background:var(--deep)}
+  .buying .nl-form {min-width:0;max-width:100%;flex-wrap:wrap}
+  .buying .nl-form input{max-width:100%}
+  .buying .featured__body{min-width:0;padding:clamp(20px,3vw,42px)}
+  .buying .featured__tags{flex-wrap:wrap}
+  .buying .featured__img :global(.img-ph__wrap){height:100%}
+  .buying .pcard,.buying .posts>*{min-width:0}
+  @media(max-width:560px){.buying .nl-form{flex-direction:column;align-items:stretch}.buying .nl-form input{width:100%}}
 </style>
