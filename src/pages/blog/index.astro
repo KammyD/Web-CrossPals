@@ -4,9 +4,22 @@ import PageHero from '../../components/PageHero.astro';
 import ImgPlaceholder from '../../components/ImgPlaceholder.astro';
 import { getCollection } from 'astro:content';
 import { defaultLang, entriesForLang, baseSlug, contentLink, fmtDate } from '../../i18n/utils';
+import siteConfig from '../../../site.config.json';
 
 /* 本页语言 —— 脚手架复制出 /<prefix>/blog/index.astro 时会改成 `const PAGE_LANG = '<语言码>';` */
-const PAGE_LANG = defaultLang;
+const PAGE_LANG = defaultLang;
+/* 订阅表单直投统计收集端点（与 SiteAnalytics 同源配置，site.config.json 唯一事实源） */
+const nlCfg = (siteConfig as { analytics?: { enabled?: boolean; collectorOrigin?: string } }).analytics;
+const nlEndpoint = nlCfg?.enabled === true && nlCfg.collectorOrigin
+  ? nlCfg.collectorOrigin.replace(/\/$/, '') + '/api/form/submit' : '';
+const NL_TXT: Record<string, { sent: string; error: string }> = {
+  en: { sent: 'Subscribed — thank you!', error: 'Sending failed. Please try again later.' },
+  ja: { sent: '登録ありがとうございます！', error: '送信に失敗しました。しばらくしてからもう一度お試しください。' },
+  hi: { sent: 'सब्सक्राइब हो गया — धन्यवाद!', error: 'भेजना विफल रहा। कृपया बाद में पुनः प्रयास करें।' },
+  ko: { sent: '구독 완료 — 감사합니다!', error: '전송에 실패했습니다. 잠시 후 다시 시도해 주세요.' },
+  ar: { sent: 'تم الاشتراك — شكراً!', error: 'فشل الإرسال. يرجى المحاولة مرة أخرى لاحقاً.' },
+};
+const nlText = NL_TXT[PAGE_LANG] ?? NL_TXT['en']!;
 
 /* 文章列表来自 src/content/blog/*.md —— 新增一篇文章只需新建一个 md 文件。
    多语言译文（frontmatter 带 lang 的文件，如 x-hi.md）与原文同目录存放，
@@ -86,9 +99,11 @@ const fmtShort = (d: string) => fmtDate(PAGE_LANG, d, 'short');
         <h2>Sourcing tips<br /><em>in your inbox</em></h2>
         <p>Guides, supplier lists, and import tricks — once or twice a month.</p>
       </div>
-      <form class="nl-form reveal reveal-delay-2" onsubmit="return false">
+      <form class="nl-form reveal reveal-delay-2" data-endpoint={nlEndpoint || undefined} data-sent={nlText.sent} data-error={nlText.error}>
+        <input type="text" name="website" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="nl-hp" />
         <input type="email" placeholder="your@email.com" required />
         <button type="submit" class="btn btn-primary">Subscribe</button>
+        <p class="nl-status" hidden></p>
       </form>
     </div>
   </section>
@@ -104,6 +119,41 @@ const fmtShort = (d: string) => fmtDate(PAGE_LANG, d, 'short');
       document.querySelectorAll<HTMLElement>('.pcard').forEach(c => {
         c.style.display = (cat === '*' || c.dataset.cat === cat) ? '' : 'none';
       });
+    });
+  });
+  /* 订阅表单直投统计收集端点：email + 来源页；蜜罐命中假成功 */
+  document.querySelectorAll<HTMLFormElement>('.nl-form').forEach(form => {
+    const endpoint = form.dataset.endpoint;
+    const btn = form.querySelector<HTMLButtonElement>('button');
+    const status = form.querySelector<HTMLElement>('.nl-status');
+    const show = (text: string, ok: boolean) => {
+      if (!status) return;
+      status.textContent = text;
+      status.dataset.ok = ok ? '1' : '0';
+      status.hidden = false;
+    };
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!endpoint || !btn) return;
+      const hp = form.querySelector<HTMLInputElement>('.nl-hp');
+      if (hp && hp.value) { show(form.dataset.sent || 'Subscribed', true); btn.disabled = true; return; }
+      const email = form.querySelector<HTMLInputElement>('input[type="email"]');
+      const ctx = (window as any).ASMTrack?.context?.() || {};
+      btn.disabled = true;
+      fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          formId: 'newsletter',
+          website: hp ? hp.value : '',
+          sessionId: ctx.sessionId || '',
+          pageViewId: ctx.pageViewId || '',
+          fields: { email: email ? email.value.trim() : '', source_page: location.pathname },
+        }),
+      }).then(r => {
+        if (r.ok) { show(form.dataset.sent || 'Subscribed', true); form.reset(); }
+        else { btn.disabled = false; show(form.dataset.error || 'Sending failed', false); }
+      }).catch(() => { btn.disabled = false; show(form.dataset.error || 'Sending failed', false); });
     });
   });
 </script>
@@ -147,4 +197,8 @@ const fmtShort = (d: string) => fmtDate(PAGE_LANG, d, 'short');
   .nl-form input:focus{border-color:var(--avo-600);}
   @media(max-width:900px){.featured{grid-template-columns:1fr}.posts{grid-template-columns:repeat(2,1fr)}.nl-wrap{flex-direction:column;text-align:center}.nl-form{width:100%;justify-content:center}.nl-form input{flex:1;min-width:0}}
   @media(max-width:560px){.posts{grid-template-columns:1fr}}
+  .nl-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;}
+  .nl-status{flex-basis:100%;font-size:12px;font-family:var(--font-mono);letter-spacing:.02em;}
+  .nl-status[data-ok="1"]{color:var(--avo-600);}
+  .nl-status[data-ok="0"]{color:#b3261e;}
 </style>

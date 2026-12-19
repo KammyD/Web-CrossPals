@@ -18,6 +18,8 @@
   "footer_terms": "利用規約",
   "footer_rights": "全著作権所有。",
   "footer_wechat": "WeChat",
-  "contact_submit": "メールを作成",
-  "contact_note": "メールアプリで内容を確認し、送信してください。"
+  "contact_submit": "問い合わせを送信",
+  "contact_note": "フォームから直接送信されます。メールをご希望の場合は下記アドレスへ。",
+  "contact_sent": "送信しました。折り返しご連絡いたします。",
+  "contact_error": "送信に失敗しました。下記のアドレスまで直接ご連絡ください："
 }

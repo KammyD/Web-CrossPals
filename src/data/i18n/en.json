@@ -28,13 +28,15 @@
   "contact_product": "Product you want to source",
   "contact_budget": "Estimated Budget (USD)",
   "contact_msg": "Additional details (optional)",
-  "contact_submit": "Open email draft",
-  "contact_note": "Review and send in your email app. No email app? Use the address below.",
+  "contact_submit": "Send inquiry",
+  "contact_note": "Your message goes straight to our team. Prefer email? Use the address below.",
   "contact_fb": "Email us directly at",
   "contact_ph_name": "Alex Johnson",
   "contact_ph_email": "alex@example.com",
   "contact_ph_country": "Destination country",
   "contact_ph_product": "Product, quantity and specifications",
   "contact_ph_budget": "Target budget",
-  "contact_ph_msg": "Timeline, requirements, questions…"
+  "contact_ph_msg": "Timeline, requirements, questions…",
+  "contact_sent": "Sent — we’ll get back to you soon.",
+  "contact_error": "Sending failed. Please email us directly:"
 }

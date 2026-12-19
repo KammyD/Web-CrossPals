@@ -1,4 +1,5 @@
 ---
+import siteConfig from '../../site.config.json';
 import { EMAIL } from '../config/site';
 import { getLangFromUrl, useTranslations } from '../i18n/utils';
 
@@ -10,15 +11,25 @@ const t = useTranslations(lang);
 // 邮箱取自 src/data/site.json（CMS 可改），不要在组件里写死
 const mail = lang === 'ja' ? (EMAIL.ja ?? EMAIL.en) : EMAIL.en;
 
+// 表单直投统计收集端点（与 SiteAnalytics 同源配置，site.config.json 唯一事实源）。
+// 未启用统计时退回 mailto 模式，页面行为与旧版一致。
+const analytics = (siteConfig as { analytics?: { enabled?: boolean; collectorOrigin?: string } }).analytics;
+const formEndpoint = analytics?.enabled === true && analytics.collectorOrigin
+  ? analytics.collectorOrigin.replace(/\/$/, '') + '/api/form/submit'
+  : '';
+
 const l = {
   name: t('contact_name'), email: t('contact_email'), country: t('contact_country'),
   product: t('contact_product'), budget: t('contact_budget'), msg: t('contact_msg'),
   submit: t('contact_submit'), note: t('contact_note'), fb: t('contact_fb'),
+  sent: t('contact_sent'), error: t('contact_error'),
   np: t('contact_ph_name'), ep: t('contact_ph_email'), cp: t('contact_ph_country'),
   pp: t('contact_ph_product'), bp: t('contact_ph_budget'), mp: t('contact_ph_msg'),
 };
 ---
-<form class="cform" action={`mailto:${mail}`} method="post" enctype="text/plain">
+<form class="cform" action={`mailto:${mail}`} method="post" enctype="text/plain" data-endpoint={formEndpoint || undefined} data-sent={l.sent} data-error={l.error}>
+  {/* 蜜罐：人类不可见不可填，机器人填了直接被服务端吞掉（假成功） */}
+  <input type="text" name="website" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="cform__hp" />
   <div class="cform__row">
     <div class="cform__field">
       <label for="cf-name">{l.name}</label>
@@ -53,6 +64,7 @@ const l = {
       <svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </button>
     <p class="cform__note">{l.note}</p>
+    <p class="cform__status" data-status hidden></p>
   </div>
   <p class="cform__fallback">{l.fb} <a href={`mailto:${mail}`}>{mail}</a></p>
 </form>
@@ -61,10 +73,64 @@ const l = {
     const scope = new URLSearchParams(location.search).get('scope');
     const message = form.querySelector('textarea');
     if (scope && message) message.value = scope + '\n';
+
+    const endpoint = form.dataset.endpoint;
+    const btn = form.querySelector<HTMLButtonElement>('.cform__submit');
+    const status = form.querySelector<HTMLElement>('[data-status]');
+    const showStatus = (text: string, kind: 'sent' | 'error') => {
+      if (!status) return;
+      status.textContent = text;
+      status.dataset.kind = kind;
+      status.hidden = false;
+    };
+
     form.addEventListener('submit', event => {
+      if (!endpoint || !btn) return; // 未接统计端点 → 保持 mailto 行为
       event.preventDefault();
-      const lines = Array.from(new FormData(form), ([key,value]) => key + ': ' + value);
-      location.href = form.action + '?subject=CrossPals%20sourcing%20inquiry&body=' + encodeURIComponent(lines.join('\r\n'));
+
+      // 蜜罐命中：假成功（不请求服务端，垃圾提交静默丢弃）
+      const hp = form.querySelector<HTMLInputElement>('input[name="website"]');
+      if (hp && hp.value) {
+        showStatus(form.dataset.sent || 'Sent', 'sent');
+        btn.disabled = true;
+        return;
+      }
+
+      // 表单字段 → 服务端白名单字段；country/product/budget 合并进 message
+      const fd = new FormData(form);
+      const get = (k: string) => String(fd.get(k) || '').trim();
+      const extra = ['country', 'product', 'budget']
+        .map(k => get(k) ? k.charAt(0).toUpperCase() + k.slice(1) + ': ' + get(k) : '')
+        .filter(Boolean);
+      const msg = [get('message'), ...extra].filter(Boolean).join('\n');
+
+      // sessionId/pageViewId 来自统计 tracker，用于询盘与会话行为关联；tracker 未加载时为空
+      const ctx = (window as any).ASMTrack?.context?.() || {};
+      const body = {
+        formId: 'contact',
+        website: get('website'),
+        sessionId: ctx.sessionId || '',
+        pageViewId: ctx.pageViewId || '',
+        fields: {
+          name: get('name'),
+          email: get('email'),
+          message: msg,
+          source_page: location.pathname,
+        },
+      };
+
+      btn.disabled = true;
+      fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      }).then(r => {
+        if (r.ok) { showStatus(form.dataset.sent || 'Sent', 'sent'); form.reset(); }
+        else { btn.disabled = false; showStatus(form.dataset.error || 'Sending failed', 'error'); }
+      }).catch(() => {
+        btn.disabled = false;
+        showStatus(form.dataset.error || 'Sending failed', 'error');
+      });
     });
   });
 </script>
@@ -89,5 +155,9 @@ const l = {
   .cform__foot { display:flex; flex-direction:column; gap:var(--s3); }
   .cform__submit { width:100%; justify-content:center; padding:15px; font-size:15px; }
   .cform__note { font-size:12px; color:var(--text-body); text-align:center; }
+  .cform__hp { position:absolute; left:-9999px; width:1px; height:1px; opacity:0; pointer-events:none; }
+  .cform__status { font-size:13px; text-align:center; font-family:var(--font-mono); letter-spacing:.02em; }
+  .cform__status[data-kind="sent"] { color:var(--avo-600); }
+  .cform__status[data-kind="error"] { color:#b3261e; }
   @media(max-width:560px) { .cform__row { grid-template-columns:1fr; } }
 </style>

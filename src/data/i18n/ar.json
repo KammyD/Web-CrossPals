@@ -28,13 +28,15 @@
   "contact_product": "Product you want to source",
   "contact_budget": "Estimated Budget (USD)",
   "contact_msg": "Additional details (optional)",
-  "contact_submit": "إنشاء رسالة",
-  "contact_note": "راجع الرسالة وأرسلها من تطبيق البريد.",
+  "contact_submit": "إرسال الاستفسار",
+  "contact_note": "تصل رسالتك إلى فريقنا مباشرة. تفضل البريد الإلكتروني؟ استخدم العنوان أدناه.",
   "contact_fb": "Prefer email?",
   "contact_ph_name": "Alex Johnson",
   "contact_ph_email": "alex@example.com",
   "contact_ph_country": "Nigeria, Brazil, Mexico…",
   "contact_ph_product": "E.g. Phone cases, 500 units, custom packaging…",
   "contact_ph_budget": "$500 – $5,000",
-  "contact_ph_msg": "Timeline, requirements, questions…"
+  "contact_ph_msg": "Timeline, requirements, questions…",
+  "contact_sent": "تم الإرسال — سنتواصل معك قريباً.",
+  "contact_error": "فشل الإرسال. يرجى مراسلتنا مباشرة على:"
 }
