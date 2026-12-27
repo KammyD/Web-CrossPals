@@ -1,0 +1,266 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Offers from "../../components/Offers.astro";
+import Icon from "../../components/Icon.astro";
+import Quote from "../../components/Quote.astro";
+const buyers = [
+  ["hero-warehouse", "Importers", "Compare landed costs"],
+  ["g-market", "Wholesalers", "Plan repeat orders"],
+  ["blog-packaging", "Brands", "Develop private labels"],
+  ["blog-products", "Online retailers", "Coordinate fulfillment"],
+] as const;
+const reports = [
+  [
+    "Supplier comparison",
+    "Factory A · 500 units at $4.20 · 30 days",
+    "Factory B · 1,000 units at $3.85 · 40 days",
+    "Confirm whether both quotes include printed packaging.",
+  ],
+  [
+    "Factory audit",
+    "Process reviewed · Bag assembly",
+    "Finding · Riveting is subcontracted",
+    "Request the subcontractor’s inspection records.",
+  ],
+  [
+    "Quality inspection",
+    "Sample · 80 towels checked",
+    "Finding · 3 open seams, 1 shade variation",
+    "Separate affected units and confirm rework before release.",
+  ],
+  [
+    "Cost breakdown",
+    "Goods · 500 × $4.20 = $2,100",
+    "Packing · $100  /  Freight · $350",
+    "Subtotal · $2,550 before fees, taxes and duties.",
+  ],
+  [
+    "Production update",
+    "Cutting · 100%  /  Sewing · 65%",
+    "Risk · Zipper delivery delayed by two days",
+    "Confirm revised completion date before booking pickup.",
+  ],
+  [
+    "Shipment handover",
+    "Supplier A · 14 cartons  /  Supplier B · 8 cartons",
+    "Forwarder received · 22 cartons",
+    "Match the signed receipt to the packing list.",
+  ],
+];
+---
+
+<BaseLayout
+  title="China Sourcing Agent & Procurement Partner"
+  description="Source products in China, verify factories, compare quotes and inspect orders before shipment with CrossPals, your local procurement partner."
+ lang="ja">
+  <div class="cp">
+    <section class="ocean">
+      <img src="/img/shipping.webp" alt="" fetchpriority="high" />
+      <div class="wrap">
+        <small>Your local procurement partner in China</small>
+        <h1>
+          Your Trusted
+          <br /> China Sourcing &amp;
+          <br /> <em>Procurement Partner</em>
+        </h1>
+        <p>
+          From supplier discovery and factory verification to quality control
+          and shipment coordination, we help global businesses source from China
+          with confidence.
+        </p>
+        <div class="actions">
+          <a class="go" href="#quote">
+            Start Your Sourcing Project <span>→</span>
+          </a>
+          <a class="ghost" href="#services">
+            Explore Our Services ↓
+          </a>
+        </div>
+        <div class="proof">
+          {(
+            [
+              ["factory", "Direct factory sourcing"],
+              ["inspection", "Professional QC"],
+              ["transparent", "Transparent costs"],
+            ] as const
+          ).map(([icon, label]) => (
+            <span>
+              <Icon name={icon} size={22} />
+              {label}
+            </span>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="buyers">
+      <div class="wrap">
+        <small>Who we serve</small>
+        {buyers.map(([photo, title, body]) => (
+          <div>
+            <img src={"/img/"+photo+".webp"} alt="" loading="lazy" width="60" height="60" />
+            <div>
+              <b>{title}</b>
+              <p>{body}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+    <section class="wrap pad" id="services">
+      <small>Our services</small>
+      <h2>From supplier search to shipment</h2>
+      <Offers type="services" />
+      <a class="go" href="/ja/services/">Compare all 12 services →</a>
+    </section>
+    <section class="tint">
+      <div class="wrap pad">
+        <div>
+          <small>Industries</small>
+          <h2>What are you sourcing?</h2>
+          <p>Explore product specifications and quality checks by category.</p>
+        </div>
+        <Offers type="industries" />
+        <a class="go" href="/ja/industries/">Explore industry buying guides →</a>
+      </div>
+    </section>
+    <section class="wrap pad split">
+      <img
+        loading="lazy"
+        src="/img/factory.webp"
+        alt="Production equipment on a factory floor"
+      />
+      <div>
+        <small>Why CrossPals</small>
+        <h2>A local buying team in China</h2>
+        <p>
+          Based in Baoding, Hebei, we work with factories in Chinese and explain
+          their proposals in terms your team can compare. You decide which
+          supplier to use, what to approve and when to release payment.
+        </p>
+        <a class="rowlink" href="/ja/about/">
+          About CrossPals <span>→</span>
+        </a>
+      </div>
+    </section>
+    <section class="dark">
+      <div class="wrap pad">
+        <small>How it works</small>
+        <h2>Four decisions before delivery</h2>
+        <div class="cp-grid four">
+          {[
+            [
+              "Define the brief",
+              "Share quantities, specifications, destination and delivery date.",
+            ],
+            [
+              "Choose a supplier",
+              "Compare quotes, verification findings and sample options.",
+            ],
+            [
+              "Approve production",
+              "Sign off on the sample, order terms and inspection checklist.",
+            ],
+            [
+              "Release the shipment",
+              "Review findings, resolve defects and confirm the freight booking.",
+            ],
+          ].map(([title, body], i) => (
+            <article>
+              <img loading="lazy" alt="" width="504" height="333" src={"/img/"+["procurement/brief","sourcing-1688","procurement/production","procurement/shipment"][i]+".webp"} />
+              <small>0{i + 1}</small>
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="wrap pad split">
+      <div>
+        <small>Quality assurance</small>
+        <h2>What gets checked before shipment?</h2>
+        <p>
+          We turn drawings and approved samples into a checklist. Agree on
+          measurements, test methods and AQL sampling limits before inspection,
+          then review defect photos and counts before deciding whether to ship.
+        </p>
+        <a class="rowlink" href="/ja/services/quality-inspection/">
+          Explore quality inspection <span>→</span>
+        </a>
+      </div>
+      <img
+        loading="lazy"
+        src="/img/inspection.webp"
+        alt="Inspection of electronic components at a workbench"
+      />
+    </section>
+    <section class="tint" id="reports">
+      <div class="wrap pad split">
+        <div>
+          <small>Our deliverables</small>
+          <h2>See what you receive</h2>
+          <img class="feature-photo" loading="lazy" src="/img/procurement/reports.webp" alt="" width="504" height="333" />
+          <p>
+            Open a report to preview its contents. These examples use fictional
+            data to illustrate the format.
+          </p>
+          <a class="rowlink" href="/ja/blog/#library">Browse report samples and checklists <span>→</span></a>
+        </div>
+        <div>
+          {reports.map(([name, ...rows], i) => (
+            <details open={i === 0}>
+              <summary>{name}</summary>
+              {rows.map((row) => (
+                <p>{row}</p>
+              ))}
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="wrap pad">
+      <small>Service plans</small>
+      <h2>Choose how we work together</h2>
+      <Offers type="pricing" />
+      <a class="go" href="/ja/pricing/">Explore fees and exclusions →</a>
+    </section>
+    <section class="tint">
+      <div class="wrap pad split">
+        <div>
+          <small>Resources & FAQ</small>
+          <h2>Before you place an order</h2>
+          <img class="feature-photo" loading="lazy" src="/img/blog-safety.webp" alt="" width="504" height="333" />
+          <a class="rowlink" href="/ja/blog/">
+            Read our sourcing guides <span>→</span>
+          </a>
+        </div>
+        <div>
+          {[
+            [
+              "Can you check a supplier I already found?",
+              "Yes. Send the registered name, quotation and any concerns. We can scope a document review or a site visit.",
+            ],
+            [
+              "Who pays the factory?",
+              "You pay the supplier directly under the purchase agreement. We invoice separately for the agreed services.",
+            ],
+            [
+              "Is there a minimum order?",
+              "Minimums depend on the factory, materials and customization. Include your trial quantity and expected reorder volume.",
+            ],
+            [
+              "What if the inspection finds defects?",
+              "We document the findings and can coordinate rework or a second inspection. You decide whether to release the shipment.",
+            ],
+          ].map(([q, a]) => (
+            <details>
+              <summary>{q}</summary>
+              <p>{a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+    <Quote />
+  </div>
+</BaseLayout>

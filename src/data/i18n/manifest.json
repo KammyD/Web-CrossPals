@@ -11,5 +11,35 @@
       "/privacy",
       "/terms"
     ]
+  },
+  "zh": {
+    "prefix": "zh",
+    "pages": [
+      "/about",
+      "/blog",
+      "/case-studies",
+      "/contact",
+      "/",
+      "/industries",
+      "/pricing",
+      "/privacy",
+      "/services",
+      "/terms"
+    ]
+  },
+  "ja": {
+    "prefix": "ja",
+    "pages": [
+      "/about",
+      "/blog",
+      "/case-studies",
+      "/contact",
+      "/",
+      "/industries",
+      "/pricing",
+      "/privacy",
+      "/services",
+      "/terms"
+    ]
   }
 }
